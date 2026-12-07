@@ -14,7 +14,7 @@
 
 ## Objective
 
-I tested whether a password reset followed by addition of the same account to a finance-privileged lab group could be detected as one ordered sequence.
+This lab will test whether a password reset followed by addition of the same account to a finance-privileged lab group can be detected as one ordered sequence.
 
 ## Lab environment
 
