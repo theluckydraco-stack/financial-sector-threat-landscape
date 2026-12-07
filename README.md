@@ -10,7 +10,7 @@ How can financial security teams use external threat intelligence to identify, d
 
 ## Approach
 
-Analyse reported campaigns, evaluate their financial-sector relevance, map recurring behaviours to MITRE ATT&CK and translate findings into telemetry requirements and detection specifications. Distinguish observed evidence, source assessments and analytical judgement.
+Review reported campaigns and assess their relevance to the financial sector. Map recurring behaviors to MITRE ATT&CK, then turn those findings into telemetry needs and detection rules. Clearly separate observed evidence, source assessments, and your own analysis.
 
 ## Research outputs
 
