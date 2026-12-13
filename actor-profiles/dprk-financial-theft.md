@@ -1,260 +1,161 @@
 # DPRK Financial-Theft Activity
 
-## Status
+North Korean cyber operations have expanded from targeting traditional banking and payment systems to cryptocurrency services. Historical banking attacks are associated with APT38, while more recent cryptocurrency thefts have been attributed to TraderTraitor, also tracked as Jade Sleet, UNC4899 and Slow Pisces in public reporting. These names describe overlapping activity, rather than necessarily identical groups.
 
-**Strategic and technical baseline complete — highest-priority actor family**
+[![MITRE ATT&CK profile for APT38](../assets/images/dprk/mitre-apt38.png)](https://attack.mitre.org/groups/G0082/)
 
-## Executive Assessment
+*Source: MITRE ATT&CK®: APT38 (G0082), version 4.0. Copyright: The MITRE Corporation. [Terms of use](https://attack.mitre.org/resources/terms-of-use/).*
 
-North Korean financial-theft activity is the strongest direct match for this project because its publicly documented objectives include stealing funds from banks, payment systems, cryptocurrency exchanges, bridges and cloud-connected virtual-asset infrastructure.
+## Actor Attribution
 
-The activity is strategically important as well as criminal. U.S. government reporting assesses that cyber theft, laundering and fraudulent IT work generate revenue for the DPRK government and support its weapons programmes. For a financial SOC, this means a cryptocurrency theft may be both a fraud incident and a state-linked national-security event.
+Mandiant associates historical APT38 operations with North Korea's Reconnaissance General Bureau (RGB). Its 2023 assessment describes a shift towards more fluid collaboration between cyber units, with shared resources and targeting.
 
-The threat should not be reduced to one group name. Public sources use overlapping labels including `APT38`, `BlueNoroff`, `TraderTraitor`, `Jade Sleet`, `UNC4899`, `Slow Pisces`, `Sapphire Sleet` and `Lazarus Group`. I preserve the label used by each source rather than treating every name as an exact synonym.
+[![Mandiant's assessed structure of DPRK cyber programmes in 2023](../assets/images/dprk/mandiant-dprk-structure-2023.png)](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-cyber-structure-alignment-2023)
 
-## Identity and Alias Limitations
+*Source: Mandiant, [Assessed Cyber Structure and Alignments of North Korea in 2023](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-cyber-structure-alignment-2023), Figure 2. This is an assessment as of 2023, not a verified current organisational chart.*
 
-| Source-specific label | What the source says | How I use it |
+Google Threat Intelligence Group (GTIG) subsequently assessed, on limited evidence, that TraderTraitor (UNC4899) and CryptoCore (UNC1069) may be successors to APT38. The research retains the names used in the original reports; shared methods or aliases alone do not establish common personnel or command structures. See the [2020 assessment](https://cloud.google.com/blog/topics/threat-intelligence/mapping-dprk-groups-to-government) for historical context and the [actor alias register](../data/actor-alias-register.csv) for later naming changes, including MIDNIGHT NEPTUNE (UNC1069/MASAN).
+
+Sources: [Mandiant's 2023 assessment](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-cyber-structure-alignment-2023) · [GTIG: Cybercrime as a national security threat](https://cloud.google.com/blog/topics/threat-intelligence/cybercrime-multifaceted-national-security-threat) · [GTIG naming update](https://cloud.google.com/blog/topics/threat-intelligence/updated-cyber-threat-actor-naming-system)
+
+## Objectives
+
+Beyond the immediate financial gain, these operations form part of a wider effort to generate revenue for the North Korean government. The U.S. Treasury links cybercrime proceeds and fraudulent overseas IT employment to funding for nuclear and ballistic missile programmes. In November 2025 it reported that North Korea-affiliated cybercriminals had stolen more than $3 billion over the preceding three years, primarily in cryptocurrency.
+
+[![U.S. Treasury announcement concerning DPRK cybercrime proceeds and IT worker funds](../assets/images/dprk/us-treasury-dprk-sanctions-2025.png)](https://home.treasury.gov/news/press-releases/sb0302)
+
+*Source: [U.S. Treasury, 4 November 2025](https://home.treasury.gov/news/press-releases/sb0302).*
+
+The consequences extend beyond the affected institution to sanctions enforcement and international security, although the final allocation of proceeds from individual incidents is not always established by public evidence.
+
+## Campaign Analysis
+
+### DMM Bitcoin: 2024
+
+The attackers targeted an employee of Ginco, a wallet-software provider, through a fake recruitment opportunity. A malicious pre-employment coding test led to the employee's compromise. The authorities reported that the attackers used stolen session information to access company communications and likely manipulate a legitimate transaction request. The resulting loss was approximately $308 million (4,502.9 BTC).
+
+[![Joint FBI, DC3 and Japan NPA announcement concerning DMM Bitcoin](../assets/images/dprk/fbi-dmm-bitcoin-2024.png)](https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom)
+
+*Source: [FBI, DC3 and Japan's National Police Agency, 23 December 2024](https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom). The agencies attribute the incident to TraderTraitor.*
+
+[Full DMM Bitcoin case study](../campaign-analysis/dmm-bitcoin-2024.md)
+
+### Bybit: 2025
+
+The compromise of a Safe{Wallet} developer gave attackers access to software infrastructure used in transaction signing. Sygnia's investigation identified altered JavaScript served from Safe's AWS environment. The compromised interface misled authorised signers, allowing an unauthorised change to the Ethereum cold wallet's control and the theft of approximately $1.5 billion.
+
+![Bybit 2025 attack flow with proposed defensive monitoring opportunities](../assets/images/dprk/bybit-2025-attack-flow.png)
+
+*Figure: Bybit 2025 attack flow and proposed detection and prevention opportunities. Developed for this research from [Sygnia's investigation](https://www.sygnia.co/blog/sygnia-investigation-bybit-hack/). Dashed connections indicate proposed defensive measures, not controls independently validated by this research.*
+
+[Editable draw.io diagram](../assets/images/dprk/bybit-2025-attack-flow.drawio) · [Sygnia: investigation timeline, Figure 5](https://www.sygnia.co/blog/sygnia-investigation-bybit-hack/) · [Full Bybit case study](../campaign-analysis/bybit-2025.md)
+
+The FBI's [26 February 2025 announcement](https://www.ic3.gov/PSA/2025/PSA250226) attributes the incident to TraderTraitor and describes the subsequent movement of stolen assets across blockchain addresses. It does not itself establish the complete initial access path. The technical account above draws on the separate forensic investigation.
+
+### Cloud Compromise: 2024–2025
+
+Mandiant investigated two cryptocurrency thefts attributed to UNC4899, involving separate Google Cloud and AWS environments between Q3 2024 and Q1 2025. Fake software-development opportunities led to employee workstation compromise, followed by abuse of cloud credentials and sessions. Both organisations lost several million dollars in cryptocurrency.
+
+[![UNC4899 lifecycle in a Google Cloud environment](../assets/images/dprk/unc4899-google-cloud-lifecycle.png)](https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h2-2025)
+
+*Source: Google Cloud, [Threat Horizons Report, H2 2025](https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h2-2025), Figure 3: Google Cloud attack lifecycle.*
+
+[![UNC4899 lifecycle in an AWS environment](../assets/images/dprk/unc4899-aws-lifecycle.png)](https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h2-2025)
+
+*Source: Google Cloud, [Threat Horizons Report, H2 2025](https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h2-2025), Figure 4: AWS attack lifecycle.*
+
+MFA and IAM restrictions hindered both intrusions. In one case, administrative privileges allowed changes to MFA requirements; in the other, evidence suggested that session theft enabled access despite restrictions on temporary credentials. The AWS case also involved unauthorised modification of application JavaScript. These findings highlight the need to protect authenticated sessions and monitor administrative changes alongside initial authentication.
+
+### Recurring Attack Behaviours
+
+The DMM Bitcoin and Bybit incidents illustrate the risks posed by third-party providers with access to financial processes. The cloud cases similarly show how compromised developer environments can expose transaction-critical resources. Monitoring endpoints alone would not provide sufficient visibility across these relationships.
+
+Related analysis: [UNC1069 cryptocurrency targeting and Axios supply-chain compromise](../campaign-analysis/unc1069-crypto-social-engineering-and-axios-2026.md).
+
+## Fraudulent IT Employment
+
+North Korean IT workers also gain access to organisations by securing remote employment under false or stolen identities. GTIG has documented expansion into Europe, including blockchain and AI development projects in the United Kingdom, along with facilitators and multiple worker identities. Reports also describe extortion involving stolen proprietary data after termination.
+
+[![Countries impacted by DPRK IT workers](../assets/images/dprk/mandiant-it-worker-geography.png)](https://cloud.google.com/blog/topics/threat-intelligence/dprk-it-workers-expanding-scope-scale)
+
+*Source: GTIG, [DPRK IT Workers Expanding in Scope and Scale](https://cloud.google.com/blog/topics/threat-intelligence/dprk-it-workers-expanding-scope-scale), Figure 1: Countries impacted by DPRK IT workers.*
+
+Unlike the intrusion cases above, fraudulent employment can provide legitimate access through recruitment and outsourcing. This extends the security considerations to identity verification, contractor access and the monitoring of sensitive resources throughout employment. IT-worker activity is treated as a related revenue and insider-risk model, not automatically attributed to the same operators as TraderTraitor.
+
+## MITRE ATT&CK Mappings
+
+Comparing the techniques observed across the campaigns helps establish the monitoring requirements for financial environments. Figures 3 and 4 above provide more extensive source mappings; the following selection focuses on behaviours relevant to the research.
+
+| Technique | Observed behaviour | Telemetry |
 |---|---|---|
-| `APT38` / MITRE `G0082` | North Korean state-sponsored cluster specialising in financial cyber operations against banks, SWIFT endpoints, ATMs, casinos and cryptocurrency exchanges | Historical and behavioural reference for bank-focused operations |
-| `TraderTraitor` | FBI label for specific North Korean cryptocurrency-theft activity, including the DMM Bitcoin and Bybit cases | Used only for incidents explicitly attributed with this label |
-| `UNC4899` | Google Threat Intelligence cluster assessed with high confidence to be DPRK-aligned and overlapping public TraderTraitor reporting | Used for documented cloud and cryptocurrency intrusions |
-| DPRK IT workers | Fraudulent remote-worker ecosystem used to generate revenue and, in some cases, enable data theft, extortion or further access | Treated as a related revenue-generation and insider-risk model, not automatically as the same intrusion group |
+| [T1566.003: Spearphishing via Service](https://attack.mitre.org/techniques/T1566/003/) / [T1656: Impersonation](https://attack.mitre.org/techniques/T1656/) | Fake recruitment or freelance approaches through social platforms. | Employee reports, communication records where available, endpoint activity. |
+| [T1204.002: Malicious File](https://attack.mitre.org/techniques/T1204/002/) / [T1204.003: Malicious Image](https://attack.mitre.org/techniques/T1204/003/) | Execution of malicious code or container images presented as development tasks. | EDR, process creation, shell and container runtime logs. |
+| [T1539: Steal Web Session Cookie](https://attack.mitre.org/techniques/T1539/) | Theft of authenticated session information. | Browser and endpoint telemetry. |
+| [T1550.004: Web Session Cookie](https://attack.mitre.org/techniques/T1550/004/) | Use of stolen session information to access services. | Identity and session activity logs. |
+| [T1552.001: Credentials In Files](https://attack.mitre.org/techniques/T1552/001/) | Access to locally stored cloud credentials and SSH keys. | EDR file access, secret scanning and cloud key-use logs. |
+| [T1078.004: Cloud Accounts](https://attack.mitre.org/techniques/T1078/004/) | Abuse of legitimate cloud accounts. | Cloud audit and identity logs. |
+| [T1565.001: Stored Data Manipulation](https://attack.mitre.org/techniques/T1565/001/) | Modification of application code to influence transactions. | File integrity, deployment and cloud storage logs. |
+| [T1195.002: Compromise Software Supply Chain](https://attack.mitre.org/techniques/T1195/002/) | Compromise of trusted software delivery affecting downstream users. | Repository, build, deployment and software integrity records. |
 
-MITRE explicitly notes substantial overlap in public North Korean group definitions. Confidence is high in the broad DPRK financial-theft assessment, but lower when attempting to merge every vendor cluster, operator and campaign into one command structure.
+These mappings describe reported activity rather than techniques necessarily used by every DPRK-linked cluster. ATT&CK technique IDs are linked to their definitions. The distinction between stealing session information and using it is important because each behaviour presents different opportunities for detection.
 
-## Motivation and Strategic Context
+## Detection and Threat Hunting
 
-### Direct financial theft
+The campaigns examined suggest that monitoring individual systems in isolation may leave gaps in detection. Correlating activity across developer endpoints, cloud environments and financial systems could help identify suspicious behaviour before funds are transferred.
 
-The immediate objective is to obtain fiat currency or virtual assets. Historical APT38 activity targeted SWIFT-connected banks and payment systems, while more recent TraderTraitor and UNC4899 reporting focuses heavily on cryptocurrency organisations, wallet infrastructure and cloud systems that control transactions.
-
-### State revenue generation
-
-The U.S. Treasury assesses that the DPRK government uses cybercrime and overseas IT-worker activity to generate revenue for weapons-of-mass-destruction and ballistic-missile programmes. Treasury reported in November 2025 that North Korea-affiliated cybercriminals had stolen more than $3 billion during the preceding three years, primarily in cryptocurrency.
-
-**My assessment:** the strategic value of an intrusion is not limited to the victim's loss. Successful theft also supports a repeatable state revenue model involving operators, laundering infrastructure, financial representatives, facilitators and front companies.
-
-**Confidence:** high that this is the stated U.S. government assessment; moderate regarding the exact final use of proceeds from any single publicly reported theft because individual fund-allocation evidence is rarely public.
-
-### Parallel IT-worker revenue and access
-
-DPRK IT workers pose as legitimate remote developers using false or stolen identities. Google Threat Intelligence reported expansion into Europe, use of cryptocurrency and payment services, work on blockchain projects, facilitators in the United Kingdom and increased extortion after workers were dismissed.
-
-This changes the threat model:
-
-```text
-Traditional intrusion
-External attacker breaks into the organisation
-
-IT-worker model
-The threat enters through recruitment, contracting or outsourcing
-and receives legitimate access before malicious intent is discovered
-```
-
-## Victimology and Attack-Surface Relevance
-
-The actor family is relevant across the digital-finance ecosystem:
-
-- traditional banks and SWIFT-connected environments;
-- payment processors and transaction-approval systems;
-- cryptocurrency exchanges and wallet providers;
-- blockchain bridges and decentralised-finance services;
-- cloud-hosted transaction infrastructure;
-- software developers and administrators with privileged access;
-- third-party wallet, identity, CI/CD and managed-service providers;
-- recruitment, remote-work and contractor processes.
-
-The most valuable target may not be the company holding the funds. It may be the employee, software provider, cloud administrator or transaction workflow that the company trusts.
-
-## Significant Current Cases
-
-### DMM Bitcoin theft — 2024
-
-**Observed fact:** The FBI, U.S. Department of Defense Cyber Crime Center and Japan's National Police Agency attributed the theft of 4,502.9 BTC, worth approximately $308 million at the time, to TraderTraitor activity.
-
-The publicly described attack path was:
-
-```text
-Fake LinkedIn recruiter
-        ↓
-Malicious Python pre-employment test hosted through GitHub
-        ↓
-Compromise of an employee at Ginco, a wallet-software provider
-        ↓
-Session-cookie theft and impersonation
-        ↓
-Access to unencrypted company communications
-        ↓
-Manipulation of a legitimate DMM transaction request
-        ↓
-Funds transferred to attacker-controlled wallets
-```
-
-**Strategic significance:** the attackers did not need to compromise the exchange directly at the beginning. They targeted a trusted provider and an employee whose normal access sat inside the transaction chain.
-
-**My assessment:** this is a financial-sector supply-chain and identity-compromise case as much as a malware case.
-
-**Confidence:** high for the official attack description; moderate for any technical steps not included in the public announcement.
-
-[Detailed DMM case analysis](../campaign-analysis/dmm-bitcoin-2024.md)
-
-### Bybit theft — 2025
-
-**Observed fact:** The FBI attributed the theft of approximately $1.5 billion in virtual assets from Bybit on 21 February 2025 to TraderTraitor activity.
-
-The FBI reported that the actors rapidly converted portions of the stolen assets to Bitcoin and other virtual assets and distributed them across thousands of addresses on multiple blockchains, with further laundering and conversion to fiat expected.
-
-**Strategic significance:** the incident continued after the initial theft. Exchanges, bridges, node operators, analytics companies, decentralised-finance services and compliance teams became part of the response because the stolen assets moved across the wider ecosystem.
-
-**Intelligence gap:** the FBI alert established attribution and laundering activity but did not publicly describe the full initial-access chain. I do not infer one.
-
-[Detailed Bybit case analysis](../campaign-analysis/bybit-2025.md)
-
-### UNC4899 cloud thefts — Q3 2024 to Q1 2025
-
-Google Threat Intelligence described two cryptocurrency-sector incidents affecting Google Cloud and AWS environments.
-
-The actors:
-
-- approached employees through Telegram or LinkedIn with fake software-development opportunities;
-- convinced them to execute malicious Docker containers;
-- stole credentials and pivoted from endpoints into cloud environments;
-- discovered transaction-critical hosts and cloud resources;
-- attempted MFA abuse;
-- used stolen session cookies when stronger MFA controls blocked other paths;
-- altered cloud-hosted JavaScript in one environment to manipulate cryptocurrency functions;
-- stole several million dollars from each victim.
-
-**My assessment:** cloud control planes, session material and CI/CD-connected storage can function like the keys to a digital vault. Endpoint compromise becomes financially decisive when the endpoint holds credentials for cloud infrastructure that authorises or modifies transactions.
-
-### DPRK IT-worker expansion in Europe — 2024–2025
-
-Google Threat Intelligence reported:
-
-- one worker operating at least 12 personas across Europe and the United States;
-- additional personas seeking work in Germany and Portugal;
-- projects in the United Kingdom involving blockchain and AI development;
-- facilitators in the United Kingdom and the United States;
-- payments through cryptocurrency, TransferWise and Payoneer;
-- increased extortion involving stolen source code and proprietary data;
-- use of BYOD and virtualised work environments that reduce traditional endpoint visibility.
-
-**Business implication:** HR, procurement, identity verification, finance, legal, insider-risk and SOC teams must share ownership of this threat. Endpoint monitoring alone cannot solve a fraudulent-hiring problem.
-
-## Selected ATT&CK Behaviour Mappings
-
-These mappings describe source-observed behaviour and are not proof that every DPRK cluster uses the same procedure.
-
-| Technique ID | Technique | Source-observed procedure | Why it matters to a financial SOC | Required telemetry |
-|---|---|---|---|---|
-| `T1656` | Impersonation | Actors posed as recruiters or potential clients on LinkedIn, Telegram and other platforms | Trust-based approaches can bypass email controls and target high-privilege developers | Corporate reporting, HR/recruiter verification, social-engineering reports, identity investigations |
-| `T1204.002` | User Execution: Malicious File | Targets executed malicious Python code or Docker containers presented as job tests or development tasks | Developer workflows often permit code execution and access to valuable credentials | EDR, shell history, container runtime, process creation, developer-workstation telemetry |
-| `T1539` | Steal Web Session Cookie | TraderTraitor and UNC4899 used stolen session information to impersonate users or bypass stronger authentication paths | Session theft can bypass passwords and some MFA controls | IdP session logs, browser telemetry, device binding, token revocation, impossible-travel and session-reuse analytics |
-| `T1552.001` | Unsecured Credentials: Credentials In Files | UNC4899 recovered SSH keys and long-term AWS credentials from victim hosts | Developer machines and bastions may hold credentials for cloud and transaction systems | EDR file access, secret scanning, cloud key-use logs, CLI history, credential-management telemetry |
-| `T1078` | Valid Accounts | Stolen credentials and session material were used to access cloud resources and company systems | Malicious access can resemble legitimate administrative activity | Cloud audit, IdP, VPN, PAM, device, API and authentication logs |
-| `T1195.002` | Supply Chain Compromise: Compromise Software Supply Chain | Reporting links DPRK activity to trusted software or service relationships and downstream cryptocurrency victims | A compromised provider or deployment path can expose many financial customers | Vendor-risk data, software integrity, CI/CD, code-signing, package, deployment and endpoint logs |
-
-## Detection and Threat-Hunting Opportunities
-
-### 1. Developer social engineering
-
-Hunt for:
-
-- employees reporting unsolicited job or freelance approaches;
-- execution of code from newly created or low-reputation repositories;
-- unexpected Docker containers on developer endpoints;
-- shells or interpreters launched from downloaded project folders;
-- credential access shortly after a job-test execution.
-
-### 2. Session and identity abuse
-
-Hunt for:
-
-- session use from new networks or devices without a corresponding authentication event;
-- session reuse after password reset or MFA changes;
-- attempts to disable and quickly re-enable MFA;
-- cloud CLI activity from anonymous VPN infrastructure;
-- administrative actions inconsistent with the user's normal role.
-
-### 3. Cloud transaction infrastructure
-
-Hunt for:
-
-- unusual enumeration of compute instances, bastions, buckets or transaction services;
-- access to wallet-management or signing systems from developer identities;
-- modification of JavaScript, deployment artefacts or transaction logic outside approved pipelines;
-- new or unusual cloud access keys and SSH-key use;
-- transaction changes following identity or source-code anomalies.
-
-### 4. Blockchain and laundering response
-
-The SOC should work with fraud, compliance and blockchain-intelligence teams to:
-
-- monitor government and trusted-industry wallet alerts;
-- identify direct and indirect exposure to flagged addresses;
-- preserve transaction and access evidence;
-- block or escalate transactions where legally and operationally appropriate;
-- distinguish cyber containment from anti-money-laundering and sanctions-response actions.
-
-### 5. IT-worker and insider-risk detection
-
-Look for combined anomalies rather than one indicator:
-
-- identity, location and working-hour inconsistencies;
-- several employees sharing payment, address or device infrastructure;
-- corporate laptops operated from unexpected locations;
-- remote access routed through residential proxies or facilitators;
-- webcam, voice or identity-verification irregularities;
-- source-code collection or extortion after termination;
-- privileged activity from BYOD or poorly monitored virtual desktops.
-
-## Defensive Priorities
-
-1. Enforce phishing-resistant MFA and device-bound sessions for privileged cloud and wallet operations.
-2. Reduce session lifetime and provide rapid token and cookie revocation.
-3. Store cloud, SSH and signing credentials in managed secret systems rather than developer files.
-4. Separate development access from production transaction approval.
-5. Require dual control for high-value wallet, signing and transaction changes.
-6. Protect CI/CD pipelines and monitor unauthorised code or JavaScript replacement.
-7. Extend EDR and logging to developer workstations, containers, bastions and virtual desktops.
-8. Validate remote workers and contractors through independent identity, location and employment checks.
-9. Monitor third-party providers whose staff or systems can alter transaction workflows.
-10. Integrate cyber, fraud, sanctions, AML and blockchain-response processes.
-
-## Business and Leadership Implications
-
-- The theft path may cross recruitment, a supplier, a developer endpoint, cloud identity and transaction infrastructure before funds move.
-- Cryptocurrency organisations require security controls around people and software workflows, not only private-key storage.
-- A successful heist creates regulatory, liquidity, customer-trust, sanctions and national-security consequences.
-- Third-party and contractor access should be treated as part of the financial institution's effective attack surface.
-- Strong MFA may stop one path while session theft, insider access or code-pipeline manipulation remains available.
-
-## Alternative Hypotheses and Intelligence Gaps
-
-- Public actor names overlap and do not prove that the same personnel conducted each incident.
-- Official attribution does not always disclose the underlying evidence.
-- The precise initial-access method for the Bybit theft is not described in the cited FBI alert.
-- Not every suspicious remote worker, developer approach or cryptocurrency transaction is DPRK-linked.
-- Blockchain movement can be observed publicly, but final beneficial ownership and off-chain conversion may remain uncertain.
-- Public reporting is biased toward detected and disclosed victims.
-
-## Confidence Assessment
-
-| Judgement | Confidence |
+| Hunting opportunity | Activity to investigate |
 |---|---|
-| DPRK-linked activity is a primary current threat to digital-finance and cryptocurrency organisations | High |
-| Financial theft and IT-worker schemes support DPRK state revenue generation | High as a U.S. government assessment |
-| TraderTraitor, UNC4899, APT38 and all related labels represent one identical operator set | Low |
-| Cloud identity, developer access and third-party relationships are central modern attack surfaces | High |
-| Every stolen asset can be traced to its final strategic use | Low |
+| Developer compromise | Unexpected interpreter or container activity following external recruitment or collaboration requests, particularly when followed by credential access. |
+| Session abuse | Authenticated sessions used from unexpected devices or locations, including session reuse without a corresponding authentication event. |
+| Cloud account compromise | Unexpected resource enumeration, MFA or permission changes, unusual cloud CLI use and access to transaction-critical systems. |
+| Software integrity | Changes to transaction-related code outside approved deployment processes. Correlate storage audit events with deployment records. |
+| Financial transactions | Unusual transfers following suspicious identity or application activity; preserve transaction and wallet evidence for fraud and compliance teams. |
+| Insider threats | Inconsistencies in employee identities, access patterns, remote-device activity and source-code access. |
 
-## Authoritative and Primary Sources
+These hunting opportunities inform the [developer compromise and transaction manipulation detection specification](../detections/developer-to-transaction-compromise.md), which is yet to undergo laboratory validation.
 
-1. FBI — North Korea Responsible for $1.5 Billion Bybit Hack: https://www.fbi.gov/investigate/cyber/alerts/2025/north-korea-responsible-for-1-5-billion-bybit-hack
-2. FBI, DC3 and Japan NPA — TraderTraitor Responsible for $308 Million DMM Bitcoin Theft: https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom
-3. MITRE ATT&CK — APT38, Group G0082: https://attack.mitre.org/groups/G0082/
-4. Google Cloud Threat Horizons H2 2025 — North Korea Social Engineering, Cloud Compromises and Cryptocurrency Thefts: https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h2-2025
-5. Google Threat Intelligence — DPRK IT Workers Expanding in Scope and Scale: https://cloud.google.com/blog/topics/threat-intelligence/dprk-it-workers-expanding-scope-scale
-6. U.S. Treasury — Sanctions DPRK Bankers and Institutions Involved in Laundering Cybercrime Proceeds and IT Worker Funds: https://home.treasury.gov/news/press-releases/sb0302
-7. CISA, FBI and U.S. Treasury — TraderTraitor Targets Blockchain Companies: https://www.cisa.gov/sites/default/files/publications/AA22-108A-TraderTraitor-North_Korea_APT_Targets_Blockchain_Companies.pdf
+## Defensive Measures
+
+The campaigns examined reveal weaknesses in how organisations manage trusted identities, software infrastructure and financial transactions.
+
+| Area | Recommended measures |
+|---|---|
+| Identity and session security | Require existing MFA verification when registering new authentication devices. Limit session lifetimes, support rapid revocation and restrict access from unmanaged devices. Prevent unilateral weakening of MFA policy by privileged users. |
+| Developer security | Isolate untrusted code execution from environments containing production credentials. Replace long-lived cloud credentials with short-lived alternatives and store secrets in managed systems. |
+| Cloud infrastructure | Restrict administrative permissions, segment critical workloads and correlate endpoint activity with cloud audit logs. |
+| Software integrity | Prevent unauthorised direct modification of production application files. Enforce approved deployment processes, independent code reviews and verification of deployed artefacts. Limit CI/CD service account permissions. |
+| Transaction security | Independently verify transaction destinations, amounts and contract operations before signing. Require additional approval for changes to wallet control and separate development access from transaction approval. |
+| Third-party security | Identify suppliers with access to transaction-critical systems and assess their access controls, deployment processes and incident reporting capabilities. |
+| Recruitment | Independently verify identity documents, work history and candidate details. Use video interviews where appropriate and train recruiters to investigate conflicting identity information and potentially manipulated profile images. |
+| Insider risk | Investigate discrepancies between declared working locations and device activity. Monitor unauthorised remote administration tools, network-connected KVM devices and unusual source-code access. |
+
+[![Mandiant guidance on vetting job candidates](../assets/images/dprk/mandiant-it-worker-vetting.png)](https://cloud.google.com/blog/topics/threat-intelligence/mitigating-dprk-it-worker-threat)
+
+*Source: Mandiant, [Mitigating the DPRK IT Worker Threat](https://cloud.google.com/blog/topics/threat-intelligence/mitigating-dprk-it-worker-threat), section: Vetting of Job Candidates.*
+
+Effective defence also requires coordination between security operations, fraud prevention and compliance teams, particularly when stolen assets move across financial platforms. Individual employment anomalies do not establish malicious intent; investigations should consider corroborating evidence and comply with privacy and employment requirements.
+
+Sources: [Google Cloud: Threat Horizons H2 2025](https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h2-2025) · [Mandiant: IT worker mitigation](https://cloud.google.com/blog/topics/threat-intelligence/mitigating-dprk-it-worker-threat) · [Sygnia: Bybit investigation](https://www.sygnia.co/blog/sygnia-investigation-bybit-hack/). The measures include both published guidance and recommendations derived from the research.
+
+## Research Limitations
+
+Different intelligence organisations track North Korean cyber activity using definitions that may only partially overlap. The possible successor relationship with APT38 is an assessment based on limited indicators. Public reporting is incomplete and may not establish every step in an incident, the exact composition of actor groups or the final allocation of stolen assets.
+
+The research identifies DPRK-linked activity as a priority for digital finance, based on documented thefts and the relevance of the targeted infrastructure. This is a research prioritisation, not a measurement of global actor prevalence. See the [relevance-scoring method](../methodology/relevance-scoring.md).
+
+The proposed detection and mitigation measures are informed by published investigations but have not been independently validated within this research.
+
+## References
+
+- [MITRE ATT&CK: APT38 (G0082)](https://attack.mitre.org/groups/G0082/)
+- [Mandiant: Assessed Cyber Structure and Alignments of North Korea in 2023](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-cyber-structure-alignment-2023)
+- [GTIG: Cybercrime as a Multifaceted National Security Threat](https://cloud.google.com/blog/topics/threat-intelligence/cybercrime-multifaceted-national-security-threat)
+- [GTIG: Updated Cyber Threat Actor Naming System](https://cloud.google.com/blog/topics/threat-intelligence/updated-cyber-threat-actor-naming-system)
+- [FBI, DC3 and Japan NPA: DMM Bitcoin Theft, 2024](https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom)
+- [FBI: Bybit Theft, 2025](https://www.ic3.gov/PSA/2025/PSA250226)
+- [Sygnia: Investigation into the Bybit Hack](https://www.sygnia.co/blog/sygnia-investigation-bybit-hack/)
+- [Google Cloud: Threat Horizons Report, H2 2025](https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h2-2025)
+- [GTIG: DPRK IT Workers Expanding in Scope and Scale](https://cloud.google.com/blog/topics/threat-intelligence/dprk-it-workers-expanding-scope-scale)
+- [Mandiant: Mitigating the DPRK IT Worker Threat](https://cloud.google.com/blog/topics/threat-intelligence/mitigating-dprk-it-worker-threat)
+- [U.S. Treasury: DPRK Cybercrime Proceeds and IT Worker Funds](https://home.treasury.gov/news/press-releases/sb0302)
+- [CISA, FBI and U.S. Treasury: TraderTraitor Targets Blockchain Companies](https://www.cisa.gov/sites/default/files/publications/AA22-108A-TraderTraitor-North_Korea_APT_Targets_Blockchain_Companies.pdf)
