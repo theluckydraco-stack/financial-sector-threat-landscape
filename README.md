@@ -1,34 +1,85 @@
 # Digital Financial Services Threat Landscape
 
-Independent, ongoing threat intelligence research into banks, payment systems, fintech and cryptocurrency services.
+This independent threat intelligence research looks at cyber threats targeting banks, payment processors, fintech platforms, and cryptocurrency services. It focuses on how attackers take advantage of trusted identities, infrastructure, suppliers, and financial processes.
 
-## Problem
+The research examines threat actors and reported campaigns. It maps recurring attack behaviours to MITRE ATT&CK to help security teams know what telemetry they need to detect and investigate similar activity.
 
-Financial services rely on trusted identities, cloud infrastructure, software suppliers and payment processes. Compromising these relationships can provide access to funds, customer data or critical operations.
+The main research covers 2023 to 2026, focusing on Europe and including historical comparisons when relevant.
 
-How can financial security teams use external threat intelligence to identify, detect and respond to such activity?
+[![FBI announcement on Bybit theft](assets/images/fbi-bybit-2025.png)](https://www.ic3.gov/PSA/2025/PSA250226)
 
-## Approach
+*Source: [FBI Public Service Announcement, 26 February 2025](https://www.ic3.gov/PSA/2025/PSA250226)*.
 
-Review reported campaigns and assess their relevance to the financial sector. Map recurring behaviors to MITRE ATT&CK, then turn those findings into telemetry needs and detection rules. Clearly separate observed evidence, source assessments, and your own analysis.
+## Research Findings
 
-## Research outputs
+The campaigns examined reveal how attackers exploit trusted identities, software dependencies and legitimate financial processes, as seen in the $1.5 billion Bybit theft in 2025. These findings offer insight into the visibility security teams need to detect such activity and help prevent similar incidents.
 
-| Output | Evidence |
+[Full financial-sector assessment](analysis/executive-assessment.md)
+
+## Threat Actors
+
+The research focuses on actors and campaigns selected for their relevance to financial services, including historical activity that helps explain current threats.
+
+| Actor or activity | Research focus |
 |---|---|
-| Six actor and historical comparison profiles | [Actor profiles](actor-profiles/) |
-| Nine campaign and incident analyses | [Case studies](campaign-analysis/) |
-| Financial-sector risk assessment | [Executive assessment](analysis/executive-assessment.md) |
-| Twelve vendor-neutral detection specifications | [Detection catalogue](detections/README.md) |
-| Security monitoring requirements | [Telemetry catalogue](analysis/financial-soc-telemetry-catalogue.md) |
-| Threat intelligence platform design | [MISP model](platform-design/misp-financial-threat-model.md) |
+| [DPRK financial-theft activity](actor-profiles/dprk-financial-theft.md) | Financial theft through trusted identities, software suppliers and transaction systems. Includes APT38 and TraderTraitor. |
+| [Scattered Spider](actor-profiles/scattered-spider.md) | Exploitation of identity recovery and help-desk processes. |
+| [CL0P](actor-profiles/clop.md) | Exploitation of enterprise applications for large-scale data theft and extortion. |
+| [APT41](actor-profiles/apt41.md) | The overlap between espionage and financially motivated attacks. |
+| [Cobalt Group](actor-profiles/cobalt-group.md) | Employee compromise leading to manipulation of banking and payment systems. |
+| [Silence](actor-profiles/silence.md) | Observation and imitation of legitimate banking procedures. |
 
-## Status
+[Actor selection and relevance-scoring methodology](methodology/relevance-scoring.md)
 
-Research and initial detection design are documented and maintained through a weekly threat watch. Detection effectiveness has not yet been validated in a laboratory or production SIEM.
+## Campaign Analysis
 
-Next: [Windows identity correlation lab](lab-plans/windows-identity-correlation/README.md).
+The following incidents illustrate how different attack methods can expose financial institutions and the services they depend on.
 
-## Further reading
+| Campaign or incident | Year | Research focus |
+|---|---|---|
+| [MOVEit](campaign-analysis/moveit-2023.md) | 2023 | Mass data theft through shared enterprise software. |
+| [DMM Bitcoin](campaign-analysis/dmm-bitcoin-2024.md) | 2024 | Compromise of a trusted wallet-software provider. |
+| [Bybit](campaign-analysis/bybit-2025.md) | 2025 | Manipulation of transaction authorisation. |
+| [Coinbase](campaign-analysis/coinbase-2025-support-insider-extortion.md) | 2025 | Abuse of customer-support access to facilitate fraud. |
+| [Oracle E-Business Suite](campaign-analysis/oracle-ebs-2025.md) | 2025 | Exploitation of enterprise applications for data theft and extortion. |
+| [UNC1069 and Axios](campaign-analysis/unc1069-crypto-social-engineering-and-axios-2026.md) | 2026 | Developer targeting and open-source supply-chain compromise. |
+| [Kali365](campaign-analysis/kali365-microsoft-365-token-phishing-2026.md) | 2026 | Theft of Microsoft 365 access tokens without stealing passwords. |
 
-[Research overview](RESEARCH-OVERVIEW.md) · [Methodology](methodology/analytic-framework.md) · [Source register](data/source-log.csv) · [Project status](PROJECT-STATUS.md) · [Research updates](updates/README.md)
+[All campaign analyses](campaign-analysis/) · [Financial threat timeline](analysis/campaign-timeline-2023-2026.md)
+
+## Detection Opportunities
+
+The attack behaviours identified in this research inform twelve detection specifications. Each describes the activity to monitor, the logs needed to identify it and how security teams could investigate it.
+
+| Activity | Telemetry |
+|---|---|
+| Account recovery followed by suspicious cloud access | Password resets, MFA changes and SaaS audit logs |
+| Microsoft 365 token abuse | Authentication, token issuance and application access logs |
+| Developer compromise | Endpoint, repository and CI/CD activity |
+| Unusual customer-data access | Support-agent activity and data access logs |
+| Payment-detail manipulation | Identity, communication and transaction records |
+| Application exploitation | Web server, application and endpoint logs |
+
+[Detection catalogue](detections/README.md) · [MITRE ATT&CK mappings](attack-mapping/common-techniques.md) · [Telemetry catalogue](analysis/financial-soc-telemetry-catalogue.md)
+
+The detection specifications are independent of any particular SIEM platform and are yet to undergo laboratory validation.
+
+## Research Methodology
+
+The research draws on publicly available intelligence from government agencies, security research organisations and incident reports.
+
+Threat actors are selected based on their recent activity, relevance to financial services and documented impact. Reported evidence is distinguished from source assessments and conclusions drawn within this research, particularly where actor attribution remains uncertain.
+
+MITRE ATT&CK provides a common framework for comparing attack behaviours across campaigns.
+
+[Analytical framework](methodology/analytic-framework.md) · [Relevance scoring](methodology/relevance-scoring.md) · [Actor attribution](methodology/actor-alias-management.md) · [Source register](data/source-log.csv)
+
+## Research Status
+
+The research is ongoing, with newly reported threats monitored weekly. The next phase involves validating the detection specifications in a controlled laboratory environment.
+
+[Research updates](updates/README.md) · [Detection validation roadmap](lab-plans/detection-validation-roadmap.md)
+
+## Use of AI
+
+AI supports this research by identifying related incidents, assisting with event correlation, monitoring newly reported threats and refining documentation. Its outputs are subject to my evaluation, and I remain responsible for the conclusions drawn.
