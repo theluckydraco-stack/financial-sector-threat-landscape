@@ -1,272 +1,144 @@
-# Scattered Spider / UNC3944
+# Scattered Spider (UNC3944)
 
-## Status
+Scattered Spider is a financially motivated cybercriminal group active since at least 2022. Its activities have evolved from SIM swapping and account theft to ransomware and data extortion, with documented targeting of financial institutions in late 2023.
 
-**Strategic and technical baseline complete — primary identity and SaaS threat actor**
+The group relies heavily on social engineering to compromise trusted identities. By exploiting weaknesses in account recovery and authentication processes, it can gain access to cloud services and sensitive organisational data.
 
-## Executive Assessment
+Intelligence organisations track overlapping activity under names including UNC3944 (Mandiant), Octo Tempest (Microsoft) and Scattered Spider (CrowdStrike).
 
-Scattered Spider / UNC3944 is highly relevant to a modern financial SOC because its intrusions often begin by exploiting business processes rather than software vulnerabilities. The group researches employees, calls help desks, resets passwords or MFA methods, takes over privileged identities and then expands through cloud, SaaS and virtualisation platforms using legitimate administrative capabilities.
+[![MITRE ATT&CK profile for Scattered Spider](../assets/images/scattered-spider/mitre-scattered-spider.png)](https://attack.mitre.org/groups/G1015/)
 
-The group is financially motivated and has shifted between SIM swapping, ransomware, data theft and extortion. Mandiant observed sector-focused targeting of financial-services organisations in late 2023. The techniques are especially relevant to large enterprises with outsourced service desks, broad SSO integrations and complex hybrid-cloud environments.
+*Source: MITRE ATT&CK®: Scattered Spider (G1015), version 3.0. Copyright: The MITRE Corporation. [Terms of use](https://attack.mitre.org/resources/terms-of-use/).*
 
-The central lesson is:
+## Targeting and Financial Motivation
 
-```text
-The help desk can become the front door to every application connected to identity.
-```
+Scattered Spider's early operations focused on telecommunications providers, supporting SIM swapping and account theft. Its shift towards ransomware and data extortion expanded its targeting to other industries, including financial services in late 2023.
 
-## Identity and Alias Limitations
+Mandiant observed a preference for large organisations with extensive help-desk operations and outsourced IT services. These environments offer opportunities to exploit identity recovery processes, while access to sensitive customer data provides leverage for extortion. Mandiant also suggests that targeting prominent organisations may help the group gain recognition within cybercriminal communities.
 
-| Field | Current finding |
+[![UNC3944 global targeting map](../assets/images/scattered-spider/mandiant-unc3944-targeting.png)](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-proactive-hardening-recommendations)
+
+*Source: [Mandiant: Defending Against UNC3944](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-proactive-hardening-recommendations), 6 May 2025, UNC3944 global targeting map. The illustration reflects the publisher's observed targeting, not a measure of all global activity.*
+
+U.S. Department of Justice announcements in [September 2025](https://www.justice.gov/opa/pr/united-kingdom-national-charged-connection-multiple-cyber-attacks-including-critical) and [July 2026](https://www.justice.gov/opa/pr/alleged-member-criminal-cyber-hacking-group-scattered-spider-arrested-finland-and-extradited) describe criminal proceedings involving alleged Scattered Spider participants. The 2025 complaint describes at least 120 intrusions and at least $115 million in ransom payments. These figures represent allegations in the complaint, not an independent estimate of the group's activity or a finding of guilt. Threats against employees may also require coordination with legal, physical security and law-enforcement teams.
+
+## Identity Recovery and Help-Desk Compromise
+
+Mandiant's investigations reveal how Scattered Spider exploits legitimate account recovery processes to bypass authentication controls.
+
+The group collects personal information about employees, including dates of birth and managers' names, which may be sufficient to pass knowledge-based identity checks. By impersonating employees, attackers persuade help-desk personnel to reset passwords or authentication methods associated with privileged accounts.
+
+The weakness in this approach to identity verification is that knowledge of an employee's personal information does not establish their identity.
+
+In financial institutions, where a single identity may provide access to multiple business applications, compromising the account recovery process can undermine otherwise effective authentication controls.
+
+[![UNC3944 attack lifecycle](../assets/images/scattered-spider/mandiant-unc3944-lifecycle.png)](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications)
+
+*Source: [Mandiant: UNC3944 Targets SaaS Applications](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications), 13 June 2024, Figure 1: UNC3944 attack lifecycle.*
+
+[Detailed attack analysis](../campaign-analysis/unc3944-helpdesk-to-saas.md)
+
+## Cloud and SaaS Compromise
+
+Mandiant observed UNC3944 abusing Okta permissions to expand access from compromised accounts into connected applications, including Salesforce, CyberArk and AWS.
+
+Figure 2 shows an Okta SSO event from 2023 in which access to CrowdStrike Falcon was recorded as successful (`outcome.result: SUCCESS`), despite being associated with unauthorised activity.
+
+[![Okta SSO log excerpt, part 1](../assets/images/scattered-spider/mandiant-okta-sso-log-part-1.png)](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications)
+
+[![Okta SSO log excerpt, part 2](../assets/images/scattered-spider/mandiant-okta-sso-log-part-2.png)](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications)
+
+*Source: Mandiant, 13 June 2024, Figure 2: Okta SSO log excerpt from an event in 2023 (two captures of the same excerpt).*
+
+The group also used legitimate data synchronisation tools, such as Airbyte and Fivetran, to transfer sensitive information to external cloud storage. Airbyte logs recovered from a victim environment (Figure 4) show Salesforce account data being uploaded to an S3 bucket, with 3,635,000 records read, amounting to 18 GB.
+
+[![Airbyte logs associated with data theft](../assets/images/scattered-spider/mandiant-airbyte-logs.png)](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications)
+
+*Source: Mandiant, 13 June 2024, Figure 4: Excerpt of Airbyte logs associated with data theft activity. The reported volume is data read by the replication job; it does not establish that all 18 GB reached the destination. Figures 2 and 4 are not assumed to belong to the same intrusion.*
+
+These transfers can occur outside the organisation's network, creating a need for visibility into SaaS integrations, application permissions, data exports and their destinations. A successful sign-in or synchronisation job alone does not establish that an action was authorised.
+
+## Virtualisation and Recovery Risks
+
+Mandiant observed UNC3944 exploiting administrative access to VMware vSphere and Azure to create virtual machines from which further malicious activity was conducted.
+
+Operating from within the compromised environment reduced the effectiveness of IP reputation-based detection, as subsequent cloud activity originated from organisational infrastructure.
+
+Earlier investigations also documented the deployment of ALPHV ransomware against ESXi hypervisors, resulting in disruption and the destruction of forensic evidence. Mandiant subsequently reported renewed hypervisor-level ransomware activity in its July 2025 research.
+
+These findings highlight the importance of monitoring virtual machine creation, unexpected configuration changes and administrative activity at the virtualisation management layer, rather than relying solely on endpoint monitoring.
+
+Sources: [Mandiant: UNC3944 Targets SaaS Applications](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications) · [Mandiant: From Help Desk to Hypervisor](https://cloud.google.com/blog/topics/threat-intelligence/defending-vsphere-from-unc3944)
+
+## MITRE ATT&CK Mappings
+
+The following techniques are particularly relevant to the identity, SaaS and virtualisation compromises examined in this research.
+
+| Technique | Observed behaviour | Telemetry |
+|---|---|---|
+| [T1656: Impersonation](https://attack.mitre.org/techniques/T1656/) | Impersonating employees or IT support personnel. | Help-desk call recordings and support tickets. |
+| [T1556.006: Multi-Factor Authentication](https://attack.mitre.org/techniques/T1556/006/) | Registration of unauthorised authentication devices. | MFA enrolment, removal and reset events. |
+| [T1078.004: Cloud Accounts](https://attack.mitre.org/techniques/T1078/004/) | Accessing cloud applications through compromised identities. | SSO, identity and cloud audit logs. |
+| [T1098: Account Manipulation](https://attack.mitre.org/techniques/T1098/) | Expanding access through application and permission assignments. | Identity administration and role assignment logs. |
+| [T1213.002: SharePoint](https://attack.mitre.org/techniques/T1213/002/) | Searching internal documentation for remote access and authentication procedures. | SharePoint search and file access logs. |
+| [T1567.002: Exfiltration to Cloud Storage](https://attack.mitre.org/techniques/T1567/002/) | Transferring organisational data to external cloud storage. | SaaS integration logs, synchronisation records and storage audit logs. |
+| [T1578.002: Create Cloud Instance](https://attack.mitre.org/techniques/T1578/002/) | Creating virtual machines within compromised cloud environments. | Cloud resource creation and administrative audit logs. |
+| [T1490: Inhibit System Recovery](https://attack.mitre.org/techniques/T1490/) | Disabling services that support system recovery. | Backup, recovery service and endpoint logs. |
+
+[Full MITRE ATT&CK profile: Scattered Spider (G1015)](https://attack.mitre.org/groups/G1015/)
+
+## Detection and Threat Hunting
+
+The use of valid accounts and legitimate administrative tools makes UNC3944 activity difficult to distinguish from normal operations. Correlating identity changes with subsequent application access and data movement could help identify a developing compromise.
+
+| Hunting opportunity | Activity to investigate |
 |---|---|
-| MITRE ATT&CK ID | `G1015` |
-| Common associated names | Scattered Spider, UNC3944, Octo Tempest, Roasted 0ktapus, Storm-0875 and other partially overlapping labels |
-| Activity observed since | At least 2022 |
-| Broad assessment | Financially motivated, native-English-speaking cybercriminal activity with strong social-engineering capability |
-| Project role | Primary identity, SaaS and virtualisation actor |
-| Confidence | High in broad behaviour and current financial-sector relevance; moderate when treating every public alias or individual as one identical group |
+| Account recovery | Password resets (`user.account.reset_password`) followed by MFA registration (`user.mfa.factor.activate`), particularly for privileged accounts. Cross-reference these events with verified support tickets. |
+| Application access | Successful SSO events (`user.authentication.sso`) following account recovery. Compare source IP addresses, devices and application access against previous user activity. |
+| Permission changes | Multiple application assignments (`application.user_membership.add`) involving the same identity within a short period, without an approved access request. |
+| Internal reconnaissance | Unusual access to SharePoint documentation concerning VPN configuration, MFA registration, privileged access and internal infrastructure. |
+| SaaS data exfiltration | Newly configured synchronisation jobs, bulk Salesforce data exports and transfers to unapproved cloud storage destinations. Examine job status, record counts and data volumes, as illustrated in Figure 4. |
+| Virtualisation abuse | Unexpected virtual machine creation, ISO attachments and administrative changes outside approved maintenance activities. Correlate vCenter events with ESXi host logs. |
+| Federated identity abuse | Access to AD FS signing certificates followed by application sign-ins that cannot be reconciled with federation logs. |
 
-MITRE and Mandiant describe substantial overlap among several public names. The project therefore uses `Scattered Spider / UNC3944` as a working label and preserves the source-specific name for each claim.
+These activities should be assessed together with the user's role, historical behaviour and authorised changes to reduce false positives.
 
-## Motivation and Strategic Context
+The findings inform the [identity reset and SaaS exfiltration detection specification](../detections/identity-reset-to-saas-exfiltration.md).
 
-### Financial gain
+Supporting resources: [Okta System Log documentation](https://developer.okta.com/docs/reference/system-log-query/) · [Mandiant: UNC3944 hardening recommendations](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-proactive-hardening-recommendations)
 
-The primary publicly documented motive is financial gain through:
+## Defensive Measures
 
-- SIM swapping and account takeover;
-- ransomware deployment;
-- theft of sensitive data;
-- extortion to prevent disclosure;
-- cryptocurrency ransom payments.
+The following measures address weaknesses in identity recovery, application access and infrastructure management observed across UNC3944 campaigns.
 
-Mandiant reported that the group moved from early telecommunications and SIM-swap activity into ransomware and data-theft extortion, then increasingly relied on data theft without necessarily deploying ransomware.
-
-### Sector waves and victim selection
-
-Mandiant observed the group concentrating on particular sectors during different periods, including financial services in late 2023. It also assessed that the group sometimes targeted prominent brands, possibly for prestige and media attention.
-
-**My assessment:** victim selection may combine two incentives:
-
-```text
-Large organisation
-        ↓
-High-value data and ability to pay
-        +
-Large help desk and outsourced support surface
-        +
-Public visibility and criminal reputation value
-```
-
-**Confidence:** moderate. Financial value and operational opportunity are strongly supported; prestige is a publisher assessment and may not apply to every campaign.
-
-### Coercion and intimidation
-
-Mandiant reported threats involving doxxing, physical harm and compromising material during some operations.
-
-**Strategic implication:** the response may involve employee safety, executive protection, legal counsel and law enforcement—not only technical containment.
-
-## Why Financial Services Are Exposed
-
-Financial institutions frequently depend on:
-
-- large internal and outsourced help desks;
-- business-process outsourcing providers;
-- Okta, Entra ID or other identity platforms;
-- broad SSO connections to SaaS applications;
-- privileged-access management systems such as CyberArk;
-- Microsoft 365, Salesforce and Workday;
-- AWS, Azure and Google Cloud;
-- VMware vCenter and ESXi;
-- remote support and virtual desktop tools;
-- customer PII and financial data that can support extortion.
-
-A successful identity takeover may give the actor access to many applications without separately compromising each one.
-
-## Typical Attack Path
-
-Mandiant described a recurring chain:
-
-```text
-Employee research and stolen personal information
-        ↓
-Voice call or SMS phishing against employee or help desk
-        ↓
-Password reset and attacker-controlled MFA registration
-        ↓
-Privileged identity or SSO access
-        ↓
-Internal documentation and application discovery
-        ↓
-Cloud, SaaS, PAM and virtualisation access
-        ↓
-Data collection and exfiltration to attacker cloud storage
-        ↓
-Extortion, ransomware or evidence destruction
-```
-
-[Detailed help-desk-to-SaaS attack-path analysis](../campaign-analysis/unc3944-helpdesk-to-saas.md)
-
-## Help-Desk Social Engineering
-
-Mandiant reviewed recordings of calls in which actors spoke clear English and targeted accounts with high privilege potential. The actors possessed personal information such as dates of birth, manager names and job details to bypass identity-verification questions.
-
-A common story was that the employee had received a new phone and needed an MFA reset. The help-desk administrator then performed a legitimate support action for the wrong person.
-
-**My assessment:** the vulnerability is not simply an untrained employee. It is an identity-recovery process that allows knowledge-based information to replace strong proof of identity.
-
-## Identity, Cloud and SaaS Expansion
-
-After initial access, Mandiant observed behaviour including:
-
-- assigning a compromised Okta account to additional applications;
-- using SSO to access Azure, AWS, GCP, Salesforce, Workday, CyberArk, CrowdStrike and vCenter;
-- reading internal SharePoint guidance for VPN, VDI and remote-access requirements;
-- using Microsoft 365 discovery features to find recent sensitive projects and organisational relationships;
-- exporting ADFS certificates to support forged SAML access;
-- using legitimate SaaS synchronisation tools such as Airbyte and Fivetran to move data to attacker-controlled cloud storage;
-- accessing cloud applications from inside compromised environments, reducing the value of simple source-IP reputation.
-
-### Why this is difficult to detect
-
-Much of the activity uses valid identities, approved applications and legitimate administration features.
-
-```text
-Normal administrator:
-Resets MFA, assigns an application and accesses cloud data.
-
-Threat actor:
-Performs the same actions using a compromised privileged identity.
-```
-
-Detection therefore requires context: who requested the action, which device was used, whether the change matched a ticket, what applications were added and what happened afterwards.
-
-## Virtualisation and Recovery Risk
-
-Mandiant observed UNC3944 manipulating VMware environments, including mounting the `PCUnlocker` ISO to virtual machines to reset local administrator passwords and bypass normal domain controls. Earlier incidents also involved ALPHV ransomware on ESXi hypervisors.
-
-Virtualisation platforms are high-value because they can provide:
-
-- access to many servers from one control plane;
-- the ability to create attacker-controlled virtual machines;
-- offline modification of guest systems;
-- destruction or encryption of evidence;
-- disruption of recovery and business operations.
-
-## Public Legal and Law-Enforcement Context
-
-In September 2025, the U.S. Department of Justice charged UK national Thalha Jubair and alleged participation in a Scattered Spider extortion scheme involving at least 120 attacks and more than $115 million in ransom payments.
-
-In July 2026, the DOJ announced that Peter Stokes had been arrested in Finland and extradited to the United States. A criminal complaint alleged involvement in Scattered Spider activity and a 2025 intrusion against a luxury jewellery retailer.
-
-These are public criminal allegations. The named individuals must be described as **charged** or **alleged** unless a reliable source establishes conviction. The cases also do not prove that every person using the Scattered Spider label worked in one fixed organisation.
-
-## Selected ATT&CK Behaviours
-
-| Technique ID | Technique | Source-observed procedure | Why it matters to a financial SOC | Required telemetry |
-|---|---|---|---|---|
-| `T1656` | Impersonation | Actors impersonate employees or IT/help-desk personnel | Human trust can bypass technical perimeter controls | Help-desk recordings, ticketing, HR identity data, employee reports |
-| `T1566.004` | Phishing: Spearphishing Voice | Voice calls are used to obtain access or trigger support actions | Telephone-based attacks may bypass email security entirely | Call recordings, ticket records, identity changes, user reporting |
-| `T1621` | Multi-Factor Authentication Request Generation | Repeated MFA requests are used for fatigue attacks | Push-based MFA can become an approval prompt for the attacker | IdP MFA events, denied prompts, source device and location |
-| `T1556.006` | Modify Authentication Process: Multi-Factor Authentication | Actors register attacker-controlled MFA methods after account compromise | Persistent access can survive password resets | MFA registration, device enrollment, factor removal and help-desk logs |
-| `T1078.004` | Valid Accounts: Cloud Accounts | Compromised accounts access SaaS and cloud platforms | Activity may appear legitimate and originate from trusted networks | IdP, SSO, SaaS, cloud and device telemetry |
-| `T1098` | Account Manipulation | Actors add roles, applications or credentials to compromised identities | One identity change can expand access to many platforms | Okta/Entra admin logs, role assignments, app assignments, ticket correlation |
-| `T1213.002` | Data from Information Repositories: SharePoint | Internal documentation and sensitive data are searched through SharePoint or M365 | Collaboration platforms contain network guides, projects and organisational context | Microsoft 365 audit, SharePoint search and file-access logs |
-| `T1530` | Data from Cloud Storage | Actors access data in SaaS and cloud repositories | Sensitive data may never cross the on-premises network perimeter | SaaS audit, object access, API calls and DLP logs |
-| `T1567.002` | Exfiltration Over Web Service: Exfiltration to Cloud Storage | Synchronisation tools move victim SaaS data to attacker-controlled cloud storage | The transfer may occur cloud-to-cloud and bypass network sensors | SaaS integration, OAuth, sync job, storage and CASB logs |
-| `T1606.002` | Forge Web Credentials: SAML Tokens | ADFS certificates may be stolen to support Golden SAML access | Forged tokens can create persistent access across federated applications | ADFS certificate access, token claims, service-provider and IdP correlation |
-
-## Detection and Threat-Hunting Opportunities
-
-### 1. Help-desk and identity recovery
-
-Alert on:
-
-- password and MFA reset without a matching verified ticket;
-- high-privilege user claiming a new or lost phone;
-- several identity changes during one call;
-- factor registration immediately followed by access from a new device;
-- support actions based only on personal information that may be publicly available or stolen.
-
-### 2. SSO and application expansion
-
-Hunt for:
-
-- a user assigning themselves to many Okta or Entra applications;
-- new cloud roles or credentials outside normal change windows;
-- access to CyberArk, CrowdStrike, Salesforce, Workday or vCenter shortly after an MFA reset;
-- new SSO application tiles or administrator privileges not linked to an approved request;
-- sign-ins originating from compromised internal virtual machines.
-
-### 3. SaaS reconnaissance and exfiltration
-
-Hunt for:
-
-- unusual SharePoint or M365 search volume;
-- access to recent executive, legal, financial or security projects;
-- creation of Airbyte, Fivetran or similar synchronisation jobs;
-- new OAuth grants or integrations capable of bulk data transfer;
-- cloud-to-cloud transfers to unapproved storage accounts;
-- data export without corresponding endpoint or firewall traffic.
-
-### 4. Virtualisation abuse
-
-Hunt for:
-
-- unexpected ISO attachment to virtual machines;
-- VM reboots and BIOS changes outside maintenance;
-- new virtual machines created by help-desk or identity-admin accounts;
-- ESXi or vCenter access soon after identity recovery;
-- hypervisor administrative actions from unusual devices;
-- evidence loss following encryption or deletion of virtual machines.
-
-## Defensive Priorities
-
-1. Use phishing-resistant MFA and device-bound authentication for privileged users.
-2. Require strong re-verification and supervisor approval for privileged password or MFA resets.
-3. Remove knowledge-based questions as the primary proof of identity.
-4. Record help-desk calls and retain ticket, identity and telephony evidence.
-5. Restrict which roles can register new MFA methods or assign SaaS applications.
-6. Centralise logs from Okta/Entra, Microsoft 365, Salesforce, CyberArk, cloud platforms and vCenter.
-7. Monitor OAuth grants, SaaS connectors and cloud-to-cloud data movement.
-8. Protect ADFS certificates and correlate federation events with service-provider sign-ins.
-9. Segment virtualisation management and require separate privileged identities.
-10. Include BPO and outsourced help-desk providers in detection, testing and incident-response plans.
-
-## Business and Leadership Implications
-
-- A technically strong MFA deployment can fail if the recovery process is weak.
-- Outsourced help desks and BPO providers are part of the organisation's security perimeter.
-- SaaS data theft may not create traditional network-exfiltration alerts.
-- Hypervisor compromise can turn an identity incident into organisation-wide disruption.
-- Employee intimidation may require coordination with law enforcement and physical-security teams.
-- High-profile brands may face additional exposure because publicity can increase criminal status and extortion pressure.
-
-## Alternative Hypotheses and Intelligence Gaps
-
-- Public aliases may represent overlapping communities rather than a fixed membership list.
-- Native English speech and geography do not prove nationality or residence.
-- Help-desk resets may be legitimate; risk comes from the surrounding context and follow-on activity.
-- Not every sector wave is centrally planned; access availability and publicity may influence target selection.
-- Vendor reporting may observe different subsets of the broader criminal ecosystem.
-- Legal complaints contain allegations and may change through later court proceedings.
-
-## Confidence Assessment
-
-| Judgement | Confidence |
+| Area | Recommended measures |
 |---|---|
-| Scattered Spider / UNC3944 is a major current identity and SaaS threat to large enterprises | High |
-| Financial-services organisations were a documented sector focus in late 2023 | High |
-| Help-desk and MFA-reset abuse are central operating methods | High |
-| Prestige and media attention influence some victim selection | Moderate |
-| Every public alias and charged individual belongs to one centrally controlled group | Low |
+| Identity recovery | Verify sensitive reset requests through independent callbacks to registered numbers or in-person verification. Avoid relying on personal information as proof of identity. |
+| Authentication | Require FIDO2 security keys for privileged accounts. Limit MFA registration to approved devices and locations. |
+| Privileged access | Use time-limited administrative privileges and dedicated accounts for critical management systems. |
+| SaaS applications | Restrict application assignments and OAuth permissions. Require approval for external data integrations and transfers to new storage destinations. |
+| Internal documentation | Limit access to sensitive infrastructure and authentication procedures. Remove credentials stored in shared documents. |
+| Virtualisation | Separate hypervisor administration from enterprise SSO. Restrict management interfaces to dedicated administrative networks. |
+| Endpoint security | Restrict access to EDR management consoles and require additional authentication for sensitive remote-response operations. |
+| Backup and recovery | Use independent administrative credentials and isolated, immutable backups. Regularly test recovery capabilities. |
+| Incident response | Revoke active sessions, tokens and access keys alongside password resets. Review newly registered authentication methods and devices. |
+| Outsourced IT support | Extend identity verification requirements, incident reporting procedures and security testing to external help-desk providers. |
 
-## Authoritative and Primary Sources
+Supporting guidance: [Mandiant: Defending Against UNC3944](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-proactive-hardening-recommendations) · [Mandiant: From Help Desk to Hypervisor](https://cloud.google.com/blog/topics/threat-intelligence/defending-vsphere-from-unc3944). The measures combine published guidance with recommendations derived from the research.
 
-1. Mandiant — UNC3944 Targets SaaS Applications: https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications
-2. Mandiant — Defending Against UNC3944: Cybercrime Hardening Guidance from the Frontlines: https://cloud.google.com/blog/topics/threat-intelligence/unc3944-proactive-hardening-recommendations
-3. MITRE ATT&CK — Scattered Spider, Group G1015: https://attack.mitre.org/groups/G1015/
-4. FBI and international partners — Scattered Spider Joint Cybersecurity Advisory: https://www.fbi.gov/file-repository/cyber-alerts/scattered-spider-072925.pdf/view
-5. U.S. Department of Justice — United Kingdom National Charged in Connection with Multiple Cyber Attacks: https://www.justice.gov/opa/pr/united-kingdom-national-charged-connection-multiple-cyber-attacks-including-critical
-6. U.S. Department of Justice — Alleged Member of Scattered Spider Arrested in Finland and Extradited: https://www.justice.gov/opa/pr/alleged-member-criminal-cyber-hacking-group-scattered-spider-arrested-finland-and-extradited
+## Research Limitations
+
+The extent of Scattered Spider's activity cannot be fully established through public reporting, and overlapping actor names make it difficult to determine the group's exact composition.
+
+The use of legitimate administrative tools and valid accounts also means that individual behaviours are not sufficient to attribute an incident to Scattered Spider. Detection requires correlation with surrounding activity and organisational context.
+
+## References
+
+- [MITRE ATT&CK: Scattered Spider (G1015)](https://attack.mitre.org/groups/G1015/)
+- [Mandiant: UNC3944 Targets SaaS Applications](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications)
+- [Mandiant: Defending Against UNC3944](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-proactive-hardening-recommendations)
+- [Mandiant: From Help Desk to Hypervisor](https://cloud.google.com/blog/topics/threat-intelligence/defending-vsphere-from-unc3944)
+- [FBI and CISA: Scattered Spider Cybersecurity Advisory (AA23-320A)](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a)
+- [Okta: System Log Documentation](https://developer.okta.com/docs/reference/system-log-query/)
+- [U.S. Department of Justice: UK national charged, September 2025](https://www.justice.gov/opa/pr/united-kingdom-national-charged-connection-multiple-cyber-attacks-including-critical)
+- [U.S. Department of Justice: Alleged member extradited, July 2026](https://www.justice.gov/opa/pr/alleged-member-criminal-cyber-hacking-group-scattered-spider-arrested-finland-and-extradited)
