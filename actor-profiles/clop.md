@@ -1,215 +1,230 @@
-# CL0P-Branded Mass Exploitation and Extortion
+# CL0P: Mass Exploitation and Data Extortion
+CL0P is a ransomware and data extortion brand predominantly associated with FIN11, a financially motivated threat actor tracked by Mandiant. MITRE ATT&CK also associates CL0P ransomware with TA505.
 
-## Status
+Its operations have increasingly focused on exploiting vulnerabilities in enterprise applications to steal sensitive information and demand payment in exchange for withholding its publication.
 
-**Initial strategic and technical profile complete — primary third-party risk case**
+The MOVEit Transfer campaign in 2023 and the Oracle E-Business Suite campaign in 2025 illustrate how this approach can expose organisations through the software and third-party services they depend on.
 
-## Reader Orientation
+*Source illustration: [MITRE ATT&CK: TA505 profile and associated groups](https://attack.mitre.org/groups/G0092/).*
 
-This profile is not based on the assumption that `CL0P`, `FIN11`, `TA505` and every related public label describe one fixed team.
+## Actor Attribution
 
-- **CL0P** is used as a ransomware and data-theft extortion brand. A data-leak site using the brand threatens to publish stolen information.
-- **FIN11** is a Mandiant activity cluster. Mandiant merged the initial MOVEit cluster into FIN11 after identifying overlaps in targeting, infrastructure, certificates and the CL0P data-leak site.
-- **TA505** is a broader cybercriminal group tracked by MITRE ATT&CK and associated with campaigns involving CL0P ransomware.
-- In the 2025 Oracle E-Business Suite campaign, Google Threat Intelligence described the actor as **claiming affiliation with the CL0P brand**, which is more precise than asserting a fully proven operator identity.
+Mandiant initially tracked the MOVEit exploitation activity as UNC4857 before merging it into FIN11 on 6 June 2023. This decision was based on similarities in targeting, network infrastructure, digital certificates and the use of CL0P's data leak site.
 
-The project therefore studies **CL0P-branded mass exploitation and extortion** as a repeatable financial-sector attack model while preserving the name used by each source.
+Google Threat Intelligence now tracks FIN11 as RAZOR COMET under its revised naming system. Although FIN11 has been the primary actor associated with CL0P-branded extortion, evidence suggests that other operators also use the brand.
 
-## Executive Assessment
+*Source illustration: [Mandiant: MOVEit attribution and FIN11 overlaps](https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft).*
 
-This activity is highly relevant to financial services because it targets enterprise platforms that organisations trust to move or process sensitive business data.
+## Targeting and Financial Motivation
 
-The actor does not need to select and socially engineer every bank, fintech or customer separately. It can exploit one widely used internet-facing product, steal data at scale and then extort the affected organisations. The 2023 MOVEit Transfer campaign and the 2025 Oracle E-Business Suite campaign show that this model remained active across the project's 2023–2026 period.
+FIN11's operations have evolved from payment-card theft and ransomware deployment to large-scale data extortion.
 
-The central lesson is:
+Its exploitation of file transfer platforms such as Accellion, GoAnywhere, MOVEit and Cleo demonstrates a recurring interest in applications that hold sensitive information across multiple organisations.
 
-```text
-One exposed enterprise platform
-        ↓
-Access to concentrated business data
-        ↓
-Many affected organisations or business functions
-        ↓
-Mass data-theft extortion
-```
+Google Threat Intelligence observed zero-day exploitation by FIN11 or associated clusters in four of the five years between 2021 and 2025, indicating a sustained investment in vulnerability exploitation.
 
-## Concepts Used in This Profile
+This approach is particularly relevant to financial services, where compromised file transfer platforms may expose customer records, payroll information and financial documents held by third-party providers.
 
-- **Managed file transfer (MFT):** enterprise software used to exchange large or sensitive files with customers and partners.
-- **Enterprise resource planning (ERP):** central software supporting processes such as finance, procurement, payroll, suppliers and reporting.
-- **Zero-day:** a vulnerability exploited before a defensive patch is publicly available.
-- **Web shell:** a malicious script placed on a web server to run commands or retrieve data remotely.
-- **Data-theft extortion:** stealing information and demanding payment to prevent publication. File encryption is not required.
+## MOVEit Transfer Campaign: 2023
 
-## Why Financial Services Are Exposed
+*Source illustration: [Mandiant: MOVEit investigation, 2 June 2023](https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft).*
 
-Financial organisations and their providers commonly use enterprise transfer and business platforms for:
+MOVEit Transfer is a managed file transfer (MFT) application used by organisations to exchange sensitive information securely.
 
-- customer and employee records;
-- payroll and pension files;
-- supplier invoices and payment information;
-- regulatory and audit documents;
-- transaction and reconciliation data;
-- claims, account and identity information;
-- files exchanged with outsourced processors, law firms and professional-services providers.
+Mandiant identified exploitation of a previously undisclosed SQL injection vulnerability (CVE-2023-34362) as early as 27 May 2023, four days before its public disclosure.
 
-A compromised platform may therefore contain data from several business units or external customers. This creates **concentration risk**: one technical weakness can produce a much larger business impact because many parties depend on the same system.
+Following exploitation, the attackers deployed LEMURLOOT, a web shell designed specifically for MOVEit environments. Its capabilities included retrieving stored files, accessing Azure storage credentials and manipulating application user accounts. In some cases, Mandiant observed data theft within minutes of web shell deployment.
 
-## Significant Campaigns
+On 6 June 2023, CL0P claimed responsibility through its data leak site (Mandiant MOVEit report, Figure 2), threatening to publish stolen information unless affected organisations paid.
 
-### MOVEit Transfer mass exploitation — 2023
+*Source illustration: [Mandiant MOVEit report, Figure 2: CL0P data leak site post](https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft).*
 
-MOVEit Transfer is managed file-transfer software. Mandiant reported exploitation of `CVE-2023-34362` from at least 27 May 2023, followed by deployment of a tailored web shell named `LEMURLOOT` and rapid data theft. In some investigations, theft occurred within minutes of web-shell deployment.
+The campaign demonstrates how vulnerabilities in shared enterprise applications can expose sensitive information belonging to multiple organisations, including those whose own infrastructure was not directly compromised.
 
-The publicly described attack path was:
+[Full MOVEit campaign analysis](../campaign-analysis/moveit-2023.md)
 
-```text
-Internet-facing MOVEit server
-        ↓
-Unauthenticated SQL-injection exploitation
-        ↓
-LEMURLOOT web shell placed on the server
-        ↓
-File, folder and configuration discovery
-        ↓
-Retrieval of files and possible Azure storage information
-        ↓
-CL0P-branded publication threat and extortion
-```
+## Cleo Managed File Transfer Campaign: 2024
 
-LEMURLOOT was designed specifically for MOVEit. It could enumerate files, retrieve data, access configuration information and create or delete an application user named `Health Check Service`. Mandiant reported that files were stolen from individual MOVEit systems and that the web shell could retrieve Azure Blob Storage details from application settings.
+In late 2024, a suspected FIN11 activity cluster (UNC5936) exploited a zero-day vulnerability (CVE-2024-55956) affecting multiple Cleo managed file transfer products for data theft and extortion.
 
-CISA and the FBI published a joint advisory describing the campaign as large-scale exploitation for data theft and extortion.
+The campaign marked the third year within a four-year period (2021, 2023 and 2024) in which FIN11 or an associated cluster had exploited zero-day vulnerabilities, primarily targeting file transfer software.
 
-### Oracle E-Business Suite extortion campaign — 2025
+*Source illustration: [GTIG 2024 zero-day analysis: Non-State Exploitation](https://cloud.google.com/blog/topics/threat-intelligence/2024-zero-day-trends).*
 
-Oracle E-Business Suite, commonly called Oracle EBS, is an enterprise resource-planning platform. It can support finance, procurement, payroll, suppliers and other central business processes.
+Google Threat Intelligence subsequently identified similarities between malware deployed during the Cleo campaign and that observed in the 2025 Oracle E-Business Suite compromise.
 
-Google Threat Intelligence and Mandiant reported a widespread campaign in which a threat actor claiming affiliation with the CL0P brand sent extortion emails to executives from 29 September 2025. Their analysis indicated months of earlier intrusion activity against Oracle EBS environments, including likely zero-day exploitation from August 2025 and suspicious activity dating to July.
+These technical overlaps reinforce the relevance of examining both campaigns as part of an evolving mass exploitation and data extortion model.
 
-Oracle's security alert stated that `CVE-2025-61882` was remotely exploitable without authentication and could result in remote code execution. In affected cases, the attacker could move from an internet-facing business application to data theft before contacting executives with extortion demands.
+**Sources:** [Google Threat Intelligence: 2024 Zero-Day Exploitation Analysis](https://cloud.google.com/blog/topics/threat-intelligence/2024-zero-day-trends) · [Oracle E-Business Suite Extortion Campaign](https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation)
 
-The attack model was:
+## Oracle E-Business Suite Campaign: 2025
 
-```text
-Internet-facing Oracle EBS environment
-        ↓
-Remote exploitation before or around patch availability
-        ↓
-Code execution and access to business data
-        ↓
-Large-scale data exfiltration in some cases
-        ↓
-Extortion emails sent to organisational leadership
-```
+The targeting of Oracle E-Business Suite (EBS) extended this exploitation model beyond file transfer software to enterprise applications supporting finance, procurement and other business operations.
 
-## Strategic Context
+Mandiant identified suspected exploitation activity dating back to July 2025, with evidence of likely zero-day exploitation from 9 August. On 4 October, Oracle released an emergency patch addressing CVE-2025-61882, a critical vulnerability with a CVSS score of 9.8 that allowed remote code execution without authentication.
 
-### Product-based victim selection
+The investigation identified Java-based malware, including GOLDVEIN.JAVA, which shared similarities with tooling observed during the 2024 Cleo campaign.
 
-The actor's immediate selection mechanism is often the presence of vulnerable software rather than a personal interest in every victim.
+On 29 September 2025, actors claiming affiliation with CL0P began contacting executives at affected organisations. The extortion email in Mandiant’s Oracle EBS report (Figure 2) illustrates how the threat of regulatory penalties, reputational damage and financial losses was used to pressure victims into paying.
 
-**My assessment:** the campaign is opportunistic at the technical level but strategic at the business level. The actor scans for a common product, then monetises whichever organisations hold valuable data or face serious regulatory, contractual and reputational pressure.
+*Source illustration: [Mandiant Oracle EBS report, Figure 2: extortion email](https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation).*
 
-**Confidence:** high for product-based access and data-theft extortion; moderate for the business factors used to prioritise individual victims because complete negotiation data is not public.
+Mandiant’s Figure 3 shows SAGEGIFT loading SAGELEAF, which installs the malicious SAGEWAVE servlet filter. Mandiant had not directly observed the final-stage payload at the time of reporting. The in-memory components are relevant to application runtime inspection and memory forensics.
 
-### Extortion without encryption
+*Source illustration: [Mandiant Oracle EBS report, Figure 3: SAGE infection chain](https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation).*
 
-The MOVEit and Oracle EBS cases demonstrate that an attacker can create ransomware-like pressure without encrypting endpoints. Backups may restore systems, but they cannot recover confidentiality once sensitive information has been copied.
+The interval between initial compromise and extortion demonstrates the importance of investigating historical application activity alongside emergency patching.
 
-This matters to finance because the impact can include:
+[Full Oracle EBS campaign analysis](../campaign-analysis/oracle-ebs-2025.md)
 
-- regulatory notification;
-- customer and employee harm;
-- contractual disputes with suppliers;
-- fraud and identity-theft exposure;
-- legal and investigation costs;
-- reputational damage;
-- extortion pressure on executives.
+## Third-Party Exposure and Concentration Risk
 
-### Third-party and systemic risk
+The MOVEit campaign demonstrates how financial institutions can suffer data breaches through service providers without their own infrastructure being directly compromised.
 
-A financial organisation may be affected even when its own perimeter was not directly exploited. A payroll provider, pension administrator, transfer service, law firm or other processor may hold the organisation's data in its own vulnerable environment.
+In June 2023, Pension Benefit Information (PBI) disclosed a MOVEit-related breach affecting data held on behalf of financial institutions, including insurance and retirement services providers.
 
-**Decision relevance:** incident response must include supplier notification, data-owner identification, legal and privacy teams, customer-impact analysis and regulator communication—not only containment of internal servers.
+Following the campaign, the UK's Financial Conduct Authority (FCA) advised firms to investigate MOVEit usage across their supply chains and establish the extent of their exposure.
 
-## Selected MITRE ATT&CK Behaviours
+*Source illustration: [FCA: MOVEit vulnerability statement, 19 June 2023](https://www.fca.org.uk/news/statements/moveit-vulnerability).*
 
-| Technique ID | Technique | Observed or analytically mapped behaviour | Financial-sector importance | Required telemetry |
-|---|---|---|---|---|
-| `T1190` | Exploit Public-Facing Application | Exploitation of internet-facing MOVEit and Oracle EBS applications | One exposed enterprise service can provide scalable access to high-value data | Asset inventory, vulnerability data, WAF, reverse-proxy, application and network logs |
-| `T1505.003` | Server Software Component: Web Shell | LEMURLOOT deployed as an ASP.NET web shell on MOVEit servers | A web shell can preserve access after the vulnerability is patched | Web-root file monitoring, web access logs, EDR, application processes and file-integrity alerts |
-| `T1083` | File and Directory Discovery | LEMURLOOT enumerated files and folders | Discovery activity identifies which records have the greatest extortion value | Application audit, database, file-access and web-shell telemetry |
-| `T1005` | Data from Local System | Files held by the affected application were retrieved | Local application data may contain customer, payment, payroll or supplier records | File access, database queries, application exports and unusual download volumes |
-| `T1530` | Data from Cloud Storage | LEMURLOOT could retrieve Azure Blob Storage configuration and keys from MOVEit settings | Enterprise applications may connect on-premises exploitation to cloud-hosted data | Cloud-storage audit, secret access, application configuration and key-usage logs |
-| `T1098` | Account Manipulation | LEMURLOOT could create or remove a privileged MOVEit application user | Application-level accounts may be overlooked by central identity monitoring | Application-user changes, administrative audit and ticket records |
+These incidents highlight concentration risk: where multiple organisations depend on the same software or service provider, a single vulnerability can expose sensitive information across those organisations.
 
-The mappings describe behaviour and control requirements. They do not prove attribution by themselves.
+Understanding this exposure requires visibility into the applications suppliers use, the information they process and their ability to identify and report security incidents.
 
-## Detection and Threat-Hunting Priorities
+**References:** [Union Labor Life Insurance: PBI/MOVEit Breach](https://www.ullico.com/resource-for-pbi-moveit-transfer-breach/) · [FCA: MOVEit Vulnerability](https://www.fca.org.uk/news/statements/moveit-vulnerability)
 
-### Asset and exposure visibility
+## MITRE ATT&CK Mappings
 
-1. Maintain an inventory of internet-facing MFT, ERP and other enterprise platforms, including versions, owners and suppliers.
-2. Alert when a product reaches end of support or lacks security logging.
-3. Track vendor advisories, CISA Known Exploited Vulnerabilities and emergency patch requirements.
+The following techniques reflect behaviours observed across the campaigns, with particular emphasis on application exploitation, access to stored information and data theft.
 
-### MOVEit-focused evidence
+| Technique | Observed behaviour | Telemetry |
+|---|---|---|
+| [T1190: Exploit Public-Facing Application](https://attack.mitre.org/techniques/T1190/) | Exploitation of internet-facing MOVEit, Cleo and Oracle EBS applications. | Web access, WAF and application logs. |
+| [T1505.003: Web Shell](https://attack.mitre.org/techniques/T1505/003/) | Deployment of LEMURLOOT within MOVEit environments. | Web server logs, file integrity and endpoint telemetry. |
+| [T1505: Server Software Component](https://attack.mitre.org/techniques/T1505/) | Installation of malicious Java servlet filters within Oracle EBS environments. | Application runtime logs, loaded Java classes and memory artefacts. |
+| [T1098: Account Manipulation](https://attack.mitre.org/techniques/T1098/) | LEMURLOOT's capability to create or remove application accounts. | Application-user changes and administrative audit logs. |
+| [T1083: File and Directory Discovery](https://attack.mitre.org/techniques/T1083/) | Enumeration of files and folders within MOVEit environments. | Application audit and database query logs. |
+| [T1005: Data from Local System](https://attack.mitre.org/techniques/T1005/) | Collection of files stored within compromised applications. | File access, database queries and download records. |
+| [T1552: Unsecured Credentials](https://attack.mitre.org/techniques/T1552/) | LEMURLOOT's capability to retrieve Azure storage credentials from application settings. | Configuration access, credential usage and cloud audit logs. |
 
-1. Review requests to `guestaccess.aspx` followed by unusual application behaviour.
-2. Hunt for unexpected files such as `human2.aspx` or `_human2.aspx`, while validating against legitimate application files.
-3. Review creation or deletion of the application user `Health Check Service`.
-4. Correlate web requests with unusual SQL activity, file enumeration, large downloads and Azure storage access.
-5. Review outbound connections and data-transfer volume from the MOVEit server.
+[T1530: Data from Cloud Storage](https://attack.mitre.org/techniques/T1530/) is a potential subsequent behaviour to investigate. The ability to retrieve storage credentials does not establish that cloud-hosted data was accessed.
 
-### Oracle EBS-focused evidence
+**Sources:** [CISA: CL0P MOVEit Advisory](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a) · [Mandiant: MOVEit Investigation](https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft) · [Oracle EBS Investigation](https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation)
 
-1. Review internet-facing EBS requests around the vendor-reported exploitation period.
-2. Alert when Oracle application processes launch shells or unusual child processes.
-3. Hunt for vendor-published indicators, commands and unauthorised file changes.
-4. Correlate application activity with unusual database queries, exports and outbound data transfer.
-5. Preserve logs long enough to investigate activity that began months before the extortion email.
+## Detection and Threat Hunting
 
-### Business evidence
+The campaigns examined highlight the importance of correlating application logs with endpoint, database and network telemetry, particularly where exploitation precedes patch availability and extortion begins weeks or months after compromise.
 
-1. Treat executive extortion messages as incident evidence, not merely spam.
-2. Identify which data sets, customers and third parties were held in the affected platform.
-3. Search for supplier notifications showing that organisational data was exposed outside the internal network.
+| Hunting opportunity | Evidence and investigation |
+|---|---|
+| MOVEit exploitation | Review IIS, WAF and reverse-proxy logs for POST requests to `guestaccess.aspx`. Investigate unexpected ASP.NET files, including `human2.aspx` and `_human2.aspx`, and correlate these with subsequent file downloads. |
+| MOVEit account manipulation | Investigate the creation or deletion of accounts associated with `Health Check Service`. Correlate application audit logs, database records and authenticated sessions. |
+| Abnormal process execution | Huntress's Figure 2 shows `nltest.exe` within a process tree originating from Cleo VLTrader. Use EDR process creation events to investigate enterprise applications spawning command interpreters or domain reconnaissance utilities. For Cleo environments, correlate this activity with unexpected configuration imports recorded in `LexiCom.xml` and `LexiCom.dbg`, where available. |
+| Suspicious PowerShell execution | Huntress Figure 5 illustrates an EDR alert involving encoded PowerShell. Examine parent-child process relationships, command-line arguments, PowerShell script block logs and subsequent network connections to distinguish exploitation from authorised automation. |
+| Oracle EBS database activity | Examine template creation and modification within `XDO_TEMPLATES_B` and `XDO_LOBS`. Correlate database changes with approved change requests and application activity. |
+| Application runtime compromise | Investigate Java application processes spawning unexpected shells, particularly under service accounts such as Oracle's `applmgr`. Preserve JVM memory for forensic examination where an in-memory implant is suspected. |
+| Data exfiltration | Correlate application download records, database queries, proxy logs, firewall logs and network flow records. Investigate deviations from normal transfer volumes, destinations and operating schedules. |
+| Cloud storage access | Where compromised applications use cloud storage credentials, examine storage data-access logs for unusual object enumeration and retrieval. Correlate these events with application compromise and credential usage. |
+| Third-party exposure | Establish which organisational data was held by compromised suppliers, the exposure period and whether available audit records indicate unauthorised access or retrieval. |
 
-## Defensive Priorities
+*Source illustration: [Huntress Cleo report, Figure 2: EDR process ancestry](https://www.huntress.com/blog/threat-advisory-oh-no-cleo-cleo-software-actively-being-exploited-in-the-wild).*
 
-- Patch or isolate internet-facing enterprise products immediately when active exploitation is confirmed.
-- Remove unnecessary public exposure and restrict administration through controlled management paths.
-- Segment MFT and ERP systems from identity, database and cloud environments.
-- Use least-privilege service accounts and rotate credentials or cloud keys exposed through application settings.
-- Enable application-level logging and centralise it in the SIEM.
-- Minimise how long sensitive files remain on transfer platforms.
-- Test the ability to identify all organisations and individuals represented in stored files.
-- Include breach-notification, logging, patching and evidence-preservation requirements in supplier contracts.
-- Validate that third-party incident notifications reach security, privacy, legal and business owners quickly.
-- Prepare for data-theft extortion even when no ransomware encryption is observed.
+*Source illustration: [Huntress Cleo report, Figure 5: EDR detection](https://www.huntress.com/blog/threat-advisory-oh-no-cleo-cleo-software-actively-being-exploited-in-the-wild).*
 
-## Leadership Implications
+Huntress Figures 5 and 6 retain the earlier CVE-2024-50623 designation. Huntress later reported that version 5.8.0.21 remained exploitable; CVE-2024-55956 identifies the subsequent vulnerability.
 
-- **A supplier can become the incident origin:** direct compromise of the financial institution is not required.
-- **Application concentration creates systemic exposure:** one product can affect many organisations and customers.
-- **Backups do not solve confidentiality loss:** recovery and data-theft response are different problems.
-- **Patch speed matters, but architecture limits impact:** segmentation, data minimisation and logging remain important when exploitation begins before a patch exists.
-- **Extortion is an enterprise crisis:** cyber, privacy, fraud, legal, communications, procurement and executive teams may all be required.
+### Telemetry Requirements
 
-## Alternative Explanations and Intelligence Gaps
+The behaviours identified can inform detection engineering across different security platforms.
 
-- Public CL0P, FIN11, TA505 and related labels do not establish one permanent membership list or command structure.
-- The 2025 Oracle campaign was linked to an actor claiming CL0P affiliation; complete operator attribution may change as more evidence becomes available.
-- Public sources do not reveal every victim, stolen data set, payment or negotiation.
-- A supplier notification may identify exposure without proving that the downstream organisation's own systems were compromised.
-- Some ATT&CK mappings are analytical translations of the reported application behaviour rather than labels explicitly used by the publisher.
+| Data source | Relevant events and fields |
+|---|---|
+| Endpoint detection and response (EDR) | Process name, parent process, command line, executing account, file creation and network connections. |
+| Windows event logs | Security Event ID 4688 (process creation), PowerShell Event ID 4104 (script block logging). |
+| Sysmon | Event IDs 1 (process creation), 3 (network connection) and 11 (file creation). |
+| Linux endpoint telemetry | Process execution, parent process, service account activity and network connections through EDR or Linux Audit. |
+| Web application logs | HTTP method, request URI, source IP, response status and timestamp. |
+| Database audit logs | Executing account, affected tables, query activity and administrative changes. |
+| Network telemetry | Source and destination addresses, protocol, transferred bytes and connection timestamps. |
+| Cloud storage audit logs | Object enumeration, read and download operations, authentication method, source IP, storage account and request timestamp. |
 
-## Sources
+Telemetry availability depends on the organisation's logging configuration and security infrastructure.
 
-1. CISA and FBI — #StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a
-2. Mandiant — Zero-Day Vulnerability in MOVEit Transfer Exploited for Data Theft: https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft
-3. Progress Software — Working to Enhance the Security of MOVEit Transfer Products: https://www.progress.com/blogs/working-enhance-security-moveit-transfer-products-through-partnership-transparency
-4. Google Threat Intelligence and Mandiant — Oracle E-Business Suite Zero-Day Exploited in Widespread Extortion Campaign: https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation
-5. Oracle — Security Alert Advisory for CVE-2025-61882: https://www.oracle.com/security-alerts/alert-cve-2025-61882.html
-6. MITRE ATT&CK — TA505: https://attack.mitre.org/groups/G0092/
+### Detection Resources
+
+| Resource | Application |
+|---|---|
+| Mandiant's LEMURLOOT YARA rules | Identification of known MOVEit web shell artefacts. |
+| Huntress's Cleo exploitation Sigma rules | Behaviour-based detection of suspicious application and process execution. |
+| Mandiant's Oracle EBS forensic guidance | Investigation of database, application and memory artefacts. |
+
+Huntress also developed an internal investigation guide (Figure 6) incorporating reusable CyberChef recipes for analysing encoded PowerShell. This demonstrates how detection rules can be supported by investigation procedures to promote consistent alert triage across a SOC.
+
+*Source illustration: [Huntress Cleo report, Figure 6: SOC investigation guide](https://www.huntress.com/blog/threat-advisory-oh-no-cleo-cleo-software-actively-being-exploited-in-the-wild).*
+
+**References:** [Mandiant: MOVEit investigation](https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft) · [Huntress: Cleo investigation](https://www.huntress.com/blog/threat-advisory-oh-no-cleo-cleo-software-actively-being-exploited-in-the-wild) · [Mandiant: Oracle EBS investigation](https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation) · [Microsoft: Sysmon documentation](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+
+## Defensive Measures
+
+The exploitation of MOVEit, Cleo and Oracle EBS before patches became available demonstrates the importance of limiting application exposure and restricting what compromised applications can access or execute.
+
+| Security control | Recommended measures |
+|---|---|
+| Attack surface and vulnerability management | Maintain an inventory of internet-facing enterprise applications, software versions and business owners. Prioritise actively exploited vulnerabilities using vendor advisories and the CISA Known Exploited Vulnerabilities catalogue. Restrict access to vulnerable services where patches are unavailable. Identify unsupported enterprise applications and establish replacement or isolation plans. |
+| Application hardening | Disable unnecessary application functionality, restrict administrative interfaces to approved management networks and enforce application execution policies. Limit the ability of application service accounts to launch unauthorised scripts and command interpreters. |
+| Network segmentation and egress filtering | Isolate internet-facing applications within dedicated network segments. Restrict connectivity to authorised database, storage and integration services. Use firewall and proxy policies to restrict non-essential outbound internet access. |
+| Service-account and credential security | Apply least privilege to application service accounts, database users and cloud storage identities. Restrict access to application configuration files and credentials. Where compromise is suspected, revoke or rotate potentially exposed credentials and investigate their subsequent use. |
+| Data protection | Enforce retention and deletion policies for sensitive files held on transfer platforms. Restrict application identities and users to authorised datasets, storage locations and export operations. |
+| Security logging and retention | Forward application audit logs, database activity and endpoint telemetry to centralised logging infrastructure. Protect retained logs from modification by compromised application accounts and retain evidence for retrospective investigations. |
+| Third-party risk management | Maintain records of suppliers, their critical software dependencies and the information they process. Establish requirements for vulnerability remediation, incident notification, evidence preservation and identification of affected datasets. |
+| Incident response | Investigate historical activity following exploitation, rather than treating patch installation as evidence of remediation. Preserve forensic evidence, identify compromised accounts and affected information, remove persistence and coordinate applicable breach notifications. Preserve extortion communications as incident evidence. Test whether affected datasets, customers and downstream organisations can be identified following a breach. |
+
+### Campaign-Specific Mitigations
+
+| Application | Recommended measures |
+|---|---|
+| MOVEit Transfer | Apply Progress security updates, investigate LEMURLOOT artefacts and unauthorised application accounts, and assess whether database or Azure storage credentials were exposed. |
+| Cleo Harmony, VLTrader and LexiCom | Apply supported security updates addressing CVE-2024-55956, originally resolved in version 5.8.0.24. Disable Autorun functionality where it is not operationally required. This reduces the available execution paths but is not a substitute for patching. |
+| Oracle E-Business Suite | Apply applicable Oracle security updates and restrict non-essential outbound internet access. Where compromise is suspected, investigate malicious database-stored templates and preserve Java runtime memory for forensic analysis. |
+
+Patching closes known vulnerabilities but does not establish whether an application was previously compromised or sensitive information was already stolen. Network segmentation and execution restrictions can limit the impact of exploitation, but cannot fully protect information that a compromised application is legitimately authorised to access.
+
+## Research Limitations
+
+This research relies on publicly available threat intelligence and incident investigations. The full extent of data theft, affected organisations and subsequent attacker activity cannot be established from these sources alone.
+
+Although the campaigns share exploitation methods, malware characteristics and extortion branding, these similarities do not confirm that the same operators conducted every intrusion.
+
+The detection opportunities are derived from reported attack behaviours. Their applicability depends on the telemetry available within each organisation, particularly where exploitation occurs within application runtimes or supplier-managed infrastructure.
+
+Related detection specifications: [Public Application Exploitation](../detections/public-app-exploitation-to-web-shell.md) and [Bulk Data Collection and Exfiltration](../detections/bulk-data-to-cloud-exfiltration.md).
+
+## References
+
+### Threat Intelligence and Campaign Investigations
+
+- MITRE ATT&CK: [TA505 (G0092)](https://attack.mitre.org/groups/G0092/)
+- Mandiant: [FIN11: Widespread Email Campaigns as Precursor for Ransomware and Data Theft](https://cloud.google.com/blog/topics/threat-intelligence/fin11-email-campaigns-precursor-for-ransomware-data-theft)
+- Mandiant: [Threat Actors Exploit Accellion FTA for Data Theft and Extortion](https://cloud.google.com/blog/topics/threat-intelligence/accellion-fta-exploited-for-data-theft-and-extortion)
+- Mandiant: [Zero-Day Vulnerability in MOVEit Transfer Exploited for Data Theft](https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft)
+- Huntress: [Cleo Software Actively Being Exploited in the Wild](https://www.huntress.com/blog/threat-advisory-oh-no-cleo-cleo-software-actively-being-exploited-in-the-wild)
+- Google Threat Intelligence Group: [Hello 0-Days, My Old Friend: A 2024 Zero-Day Exploitation Analysis](https://cloud.google.com/blog/topics/threat-intelligence/2024-zero-day-trends)
+- Mandiant and Google Threat Intelligence Group: [Oracle E-Business Suite Zero-Day Exploited in Widespread Extortion Campaign](https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation)
+- Google Threat Intelligence Group: [Look What You Made Us Patch: 2025 Zero-Days in Review](https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review)
+- Google Threat Intelligence Group: [Updated Cyber Threat Actor Naming System](https://cloud.google.com/blog/topics/threat-intelligence/updated-cyber-threat-actor-naming-system)
+
+### Security Advisories and Third-Party Exposure
+
+- CISA and FBI: [CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability (AA23-158A)](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a)
+- Progress Software: [MOVEit Transfer Critical Vulnerability (CVE-2023-34362)](https://community.progress.com/s/article/MOVEit-Transfer-Critical-Vulnerability-31May2023)
+- Cleo: [Product Security Update: CVE-2024-55956](https://support.cleo.com/hc/en-us/articles/28408134019735-Cleo-Product-Security-Update-CVE-2024-55956)
+- Oracle: [Security Alert Advisory: CVE-2025-61882](https://www.oracle.com/security-alerts/alert-cve-2025-61882.html)
+- Financial Conduct Authority: [MOVEit Vulnerability](https://www.fca.org.uk/news/statements/moveit-vulnerability)
+- Union Labor Life Insurance: [Resource for PBI / MOVEit Transfer Breach](https://www.ullico.com/resource-for-pbi-moveit-transfer-breach/)
+
+### Detection and Telemetry
+
+- Microsoft: [Sysmon Documentation](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+- Microsoft: [Windows Security Event 4688: Process Creation](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688)
+- Microsoft: [PowerShell Logging](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging?view=powershell-5.1)
+- Microsoft: [Azure Blob Storage monitoring scenarios](https://learn.microsoft.com/en-us/azure/storage/blobs/blob-storage-monitoring-scenarios)
