@@ -5,13 +5,19 @@ Its operations have increasingly focused on exploiting vulnerabilities in enterp
 
 The MOVEit Transfer campaign in 2023 and the Oracle E-Business Suite campaign in 2025 illustrate how this approach can expose organisations through the software and third-party services they depend on.
 
+![MITRE ATT&CK TA505 profile, group identifier and associated group names](../assets/images/clop/01-mitre-ta505.png)
+
 *Source illustration: [MITRE ATT&CK: TA505 profile and associated groups](https://attack.mitre.org/groups/G0092/).*
+
+*Copyright: The MITRE Corporation. ATT&CK® material is reproduced under the [MITRE ATT&CK Terms of Use](https://attack.mitre.org/resources/terms-of-use/). This work is reproduced and distributed with the permission of The MITRE Corporation.*
 
 ## Actor Attribution
 
 Mandiant initially tracked the MOVEit exploitation activity as UNC4857 before merging it into FIN11 on 6 June 2023. This decision was based on similarities in targeting, network infrastructure, digital certificates and the use of CL0P's data leak site.
 
 Google Threat Intelligence now tracks FIN11 as RAZOR COMET under its revised naming system. Although FIN11 has been the primary actor associated with CL0P-branded extortion, evidence suggests that other operators also use the brand.
+
+![Mandiant attribution of MOVEit exploitation activity to FIN11](../assets/images/clop/03-mandiant-moveit-attribution.png)
 
 *Source illustration: [Mandiant: MOVEit attribution and FIN11 overlaps](https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft).*
 
@@ -27,6 +33,8 @@ This approach is particularly relevant to financial services, where compromised 
 
 ## MOVEit Transfer Campaign: 2023
 
+![Mandiant MOVEit investigation headline and publication date](../assets/images/clop/02-mandiant-moveit-headline.png)
+
 *Source illustration: [Mandiant: MOVEit investigation, 2 June 2023](https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft).*
 
 MOVEit Transfer is a managed file transfer (MFT) application used by organisations to exchange sensitive information securely.
@@ -36,6 +44,8 @@ Mandiant identified exploitation of a previously undisclosed SQL injection vulne
 Following exploitation, the attackers deployed LEMURLOOT, a web shell designed specifically for MOVEit environments. Its capabilities included retrieving stored files, accessing Azure storage credentials and manipulating application user accounts. In some cases, Mandiant observed data theft within minutes of web shell deployment.
 
 On 6 June 2023, CL0P claimed responsibility through its data leak site (Mandiant MOVEit report, Figure 2), threatening to publish stolen information unless affected organisations paid.
+
+![Mandiant MOVEit Figure 2: CL0P data leak site post, contact details redacted](../assets/images/clop/04-mandiant-moveit-figure-2.png)
 
 *Source illustration: [Mandiant MOVEit report, Figure 2: CL0P data leak site post](https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft).*
 
@@ -48,6 +58,8 @@ The campaign demonstrates how vulnerabilities in shared enterprise applications 
 In late 2024, a suspected FIN11 activity cluster (UNC5936) exploited a zero-day vulnerability (CVE-2024-55956) affecting multiple Cleo managed file transfer products for data theft and extortion.
 
 The campaign marked the third year within a four-year period (2021, 2023 and 2024) in which FIN11 or an associated cluster had exploited zero-day vulnerabilities, primarily targeting file transfer software.
+
+![Google Threat Intelligence analysis of FIN11-associated zero-day exploitation](../assets/images/clop/05-gtig-cleo-zero-day-analysis.png)
 
 *Source illustration: [GTIG 2024 zero-day analysis: Non-State Exploitation](https://cloud.google.com/blog/topics/threat-intelligence/2024-zero-day-trends).*
 
@@ -67,9 +79,13 @@ The investigation identified Java-based malware, including GOLDVEIN.JAVA, which 
 
 On 29 September 2025, actors claiming affiliation with CL0P began contacting executives at affected organisations. The extortion email in Mandiant’s Oracle EBS report (Figure 2) illustrates how the threat of regulatory penalties, reputational damage and financial losses was used to pressure victims into paying.
 
+![Mandiant Oracle EBS Figure 2: extortion email, contact details redacted](../assets/images/clop/06-mandiant-oracle-ebs-figure-2.png)
+
 *Source illustration: [Mandiant Oracle EBS report, Figure 2: extortion email](https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation).*
 
 Mandiant’s Figure 3 shows SAGEGIFT loading SAGELEAF, which installs the malicious SAGEWAVE servlet filter. Mandiant had not directly observed the final-stage payload at the time of reporting. The in-memory components are relevant to application runtime inspection and memory forensics.
+
+![Mandiant Oracle EBS Figure 3: SAGE infection chain and servlet filter](../assets/images/clop/07-mandiant-oracle-ebs-figure-3.png)
 
 *Source illustration: [Mandiant Oracle EBS report, Figure 3: SAGE infection chain](https://cloud.google.com/blog/topics/threat-intelligence/oracle-ebusiness-suite-zero-day-exploitation).*
 
@@ -84,6 +100,8 @@ The MOVEit campaign demonstrates how financial institutions can suffer data brea
 In June 2023, Pension Benefit Information (PBI) disclosed a MOVEit-related breach affecting data held on behalf of financial institutions, including insurance and retirement services providers.
 
 Following the campaign, the UK's Financial Conduct Authority (FCA) advised firms to investigate MOVEit usage across their supply chains and establish the extent of their exposure.
+
+![Financial Conduct Authority MOVEit vulnerability statement](../assets/images/clop/08-fca-moveit-statement.png)
 
 *Source illustration: [FCA: MOVEit vulnerability statement, 19 June 2023](https://www.fca.org.uk/news/statements/moveit-vulnerability).*
 
@@ -127,7 +145,11 @@ The campaigns examined highlight the importance of correlating application logs 
 | Cloud storage access | Where compromised applications use cloud storage credentials, examine storage data-access logs for unusual object enumeration and retrieval. Correlate these events with application compromise and credential usage. |
 | Third-party exposure | Establish which organisational data was held by compromised suppliers, the exposure period and whether available audit records indicate unauthorised access or retrieval. |
 
+![Huntress Cleo Figure 2: EDR process ancestry and domain reconnaissance](../assets/images/clop/09-huntress-cleo-figure-2.png)
+
 *Source illustration: [Huntress Cleo report, Figure 2: EDR process ancestry](https://www.huntress.com/blog/threat-advisory-oh-no-cleo-cleo-software-actively-being-exploited-in-the-wild).*
+
+![Huntress Cleo Figure 5: encoded PowerShell detection](../assets/images/clop/10-huntress-cleo-figure-5.png)
 
 *Source illustration: [Huntress Cleo report, Figure 5: EDR detection](https://www.huntress.com/blog/threat-advisory-oh-no-cleo-cleo-software-actively-being-exploited-in-the-wild).*
 
@@ -159,6 +181,8 @@ Telemetry availability depends on the organisation's logging configuration and s
 | Mandiant's Oracle EBS forensic guidance | Investigation of database, application and memory artefacts. |
 
 Huntress also developed an internal investigation guide (Figure 6) incorporating reusable CyberChef recipes for analysing encoded PowerShell. This demonstrates how detection rules can be supported by investigation procedures to promote consistent alert triage across a SOC.
+
+![Huntress Cleo Figure 6: SOC investigation guide](../assets/images/clop/11-huntress-cleo-figure-6.png)
 
 *Source illustration: [Huntress Cleo report, Figure 6: SOC investigation guide](https://www.huntress.com/blog/threat-advisory-oh-no-cleo-cleo-software-actively-being-exploited-in-the-wild).*
 
