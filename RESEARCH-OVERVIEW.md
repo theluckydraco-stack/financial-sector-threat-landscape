@@ -171,13 +171,13 @@ The detailed method is documented in the [Analytic Framework](methodology/analyt
 
 - [Cobalt Group](actor-profiles/cobalt-group.md)
 - [Silence](actor-profiles/silence.md)
-- [Historical Eastern European bank-intrusion comparison](campaign-analysis/eastern-european-bank-intrusions.md)
+- [Historical Eastern European bank-intrusion comparison](analysis/executive-assessment.md#banking-infrastructure-and-financial-theft)
 
 ### Campaign and incident analysis
 
 - [DMM Bitcoin 2024 attack path](actor-profiles/dprk-financial-theft.md#dmm-bitcoin-2024)
 - [Bybit 2025 theft and laundering context](campaign-analysis/bybit-2025.md)
-- [UNC1069 cryptocurrency social engineering and Axios supply-chain compromise — 2026](campaign-analysis/unc1069-crypto-social-engineering-and-axios-2026.md)
+- [UNC1069 cryptocurrency social engineering and Axios supply-chain compromise — 2026](actor-profiles/dprk-financial-theft.md#midnight-neptune-cryptocurrency-targeting-and-software-supply-chain-2026)
 - [Kali365 Microsoft 365 token phishing — 2026](campaign-analysis/kali365-microsoft-365-token-phishing-2026.md)
 - [UNC3944 help-desk-to-SaaS attack path](actor-profiles/scattered-spider.md#identity-recovery-and-help-desk-compromise)
 - [MOVEit 2023 mass data-theft campaign](actor-profiles/clop.md#moveit-transfer-campaign-2023)

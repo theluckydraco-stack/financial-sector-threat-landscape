@@ -6,7 +6,7 @@ Identify an attacker observing legitimate financial procedures, stealing valid c
 
 ## Threat basis
 
-Historical reporting on Silence described video recording of bank employees to learn applications and procedures. Cobalt and Carbanak-associated operations demonstrated movement from employee compromise into payment systems, fraudulent transfers and remote ATM cash-out.
+[Silence's banking operations](../actor-profiles/silence.md#banking-operations) document repeated screen capture to learn employee procedures. [Cobalt Group's financial theft operations](../actor-profiles/cobalt-group.md#financial-theft-operations) demonstrate fraudulent transfers, remote ATM dispensing and account-balance manipulation. See the [comparative assessment](../analysis/executive-assessment.md#banking-infrastructure-and-financial-theft).
 
 The behaviour remains relevant because a modern attacker may use legitimate credentials and follow the correct operating sequence, making the activity look authorised.
 

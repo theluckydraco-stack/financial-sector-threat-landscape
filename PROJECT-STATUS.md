@@ -8,7 +8,7 @@
 - Reader guide and analytic framework
 - Transparent [relevance-scoring method](methodology/relevance-scoring.md)
 - Six actor or historical-comparison profiles
-- Nine campaign and incident analyses through 2026
+- Three standalone campaign and incident analyses, with other campaigns consolidated into their actor profiles or the sector assessment
 - [Financial attack-model comparison](analysis/attack-model-comparison.md)
 - European financial-sector baseline
 - Executive assessment
@@ -50,7 +50,7 @@ Files added or updated:
 - [Open-source supply-chain priority update](analysis/open-source-supply-chain-priority-update-2026.md)
 - [Actor alias management method](methodology/actor-alias-management.md)
 - [Actor alias register](data/actor-alias-register.csv)
-- [MIDNIGHT NEPTUNE / UNC1069 case study](campaign-analysis/unc1069-crypto-social-engineering-and-axios-2026.md)
+- [MIDNIGHT NEPTUNE / UNC1069 case study](actor-profiles/dprk-financial-theft.md#midnight-neptune-cryptocurrency-targeting-and-software-supply-chain-2026)
 - [Developer or supply-chain compromise detection specification](detections/developer-to-transaction-compromise.md)
 
 ## Prepared but not yet executed

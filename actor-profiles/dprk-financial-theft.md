@@ -64,11 +64,23 @@ Mandiant investigated two cryptocurrency thefts attributed to UNC4899, involving
 
 MFA and IAM restrictions hindered both intrusions. In one case, administrative privileges allowed changes to MFA requirements; in the other, evidence suggested that session theft enabled access despite restrictions on temporary credentials. The AWS case also involved unauthorised modification of application JavaScript. These findings highlight the need to protect authenticated sessions and monitor administrative changes alongside initial authentication.
 
+### MIDNIGHT NEPTUNE: Cryptocurrency Targeting and Software Supply Chain, 2026
+
+GTIG tracks MIDNIGHT NEPTUNE as a distinct North Korea-linked activity cluster, previously designated UNC1069 and MASAN.
+
+In February 2026, Mandiant reported an intrusion against a cryptocurrency-sector fintech entity involving a hijacked messaging account and a fraudulent video meeting. The victim was persuaded to execute a command through ClickFix social engineering (a fake technical troubleshooting request). Investigators identified seven malware families, including tools that collected credentials, browser sessions and messaging data. The victim reported suspected AI-generated video, but Mandiant could not independently verify its use in this incident.
+
+On 31 March 2026, GTIG identified compromised Axios npm releases, versions 1.14.1 and 0.30.4. A compromised maintainer account was used to publish releases containing the malicious dependency `plain-crypto-js`, which installed the WAVESHAPER.V2 backdoor on Windows, macOS and Linux systems. GTIG attributed the incident to UNC1069 based on malware and infrastructure overlaps.
+
+Axios had over 100 million weekly downloads; the number of downloads is not the number of compromised systems. The incident demonstrates exposure through software dependencies and developer environments, but does not establish that downstream financial transactions were manipulated.
+
+**Sources:** [Mandiant: UNC1069 cryptocurrency targeting](https://cloud.google.com/blog/topics/threat-intelligence/unc1069-targets-cryptocurrency-ai-social-engineering) · [GTIG: Axios compromise](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package) · [GTIG: Supply-chain mitigation guidance](https://cloud.google.com/blog/topics/threat-intelligence/mitigation-guidance-for-supply-chain-compromise) · [GTIG: Actor naming](https://cloud.google.com/blog/topics/threat-intelligence/updated-cyber-threat-actor-naming-system).
+
 ### Recurring Attack Behaviours
 
 The DMM Bitcoin and Bybit incidents illustrate the risks posed by third-party providers with access to financial processes. The cloud cases similarly show how compromised developer environments can expose transaction-critical resources. Monitoring endpoints alone would not provide sufficient visibility across these relationships.
 
-Related analysis: [UNC1069 cryptocurrency targeting and Axios supply-chain compromise](../campaign-analysis/unc1069-crypto-social-engineering-and-axios-2026.md).
+The Axios compromise extends this exposure to software dependencies and build environments. [Supply-chain detection and investigation requirements](../detections/developer-to-transaction-compromise.md) cover these additional data sources.
 
 ## Fraudulent IT Employment
 
@@ -93,6 +105,7 @@ Comparing the techniques observed across the campaigns helps establish the monit
 | [T1552.001: Credentials In Files](https://attack.mitre.org/techniques/T1552/001/) | Access to locally stored cloud credentials and SSH keys. | EDR file access, secret scanning and cloud key-use logs. |
 | [T1078.004: Cloud Accounts](https://attack.mitre.org/techniques/T1078/004/) | Abuse of legitimate cloud accounts. | Cloud audit and identity logs. |
 | [T1565.001: Stored Data Manipulation](https://attack.mitre.org/techniques/T1565/001/) | Modification of application code to influence transactions. | File integrity, deployment and cloud storage logs. |
+| [T1195.001: Compromise Software Dependencies and Development Tools](https://attack.mitre.org/techniques/T1195/001/) | Malicious dependency introduced into Axios releases (MIDNIGHT NEPTUNE). | Package publication, dependency changes, package installation, build and endpoint logs. |
 | [T1195.002: Compromise Software Supply Chain](https://attack.mitre.org/techniques/T1195/002/) | Compromise of trusted software delivery affecting downstream users. | Repository, build, deployment and software integrity records. |
 
 These mappings describe reported activity rather than techniques necessarily used by every DPRK-linked cluster. ATT&CK technique IDs are linked to their definitions. The distinction between stealing session information and using it is important because each behaviour presents different opportunities for detection.
@@ -106,6 +119,7 @@ The campaigns examined suggest that monitoring individual systems in isolation m
 | Developer compromise | Unexpected interpreter or container activity following external recruitment or collaboration requests, particularly when followed by credential access. Correlate developer endpoint activity with repository access and communications-platform audit logs. |
 | Session abuse | Authenticated sessions used from unexpected devices or locations, including session reuse without a corresponding authentication event. |
 | Cloud account compromise | Unexpected resource enumeration, MFA or permission changes, unusual cloud CLI use and access to transaction-critical systems. |
+| Software dependencies | Investigate unexpected package changes or lifecycle-script execution and correlate with credential access, build activity and subsequent cloud sessions. Search dependency inventories for affected releases. |
 | Software integrity | Changes to transaction-related code outside approved deployment processes. Correlate storage audit events with deployment records. |
 | Financial transactions | Unusual transfers following suspicious identity or application activity; preserve transaction and wallet evidence for fraud and compliance teams. |
 | Insider threats | Inconsistencies in employee identities, access patterns, remote-device activity and source-code access. |
@@ -121,6 +135,7 @@ The campaigns examined reveal weaknesses in how organisations manage trusted ide
 | Identity and session security | Require existing MFA verification when registering new authentication devices. Limit session lifetimes, revoke active sessions after suspected compromise and restrict access from unmanaged devices. Prevent unilateral weakening of MFA policy by privileged users. |
 | Developer security | Isolate untrusted code execution from environments containing production credentials. Replace long-lived cloud credentials with short-lived alternatives and store secrets in managed systems. |
 | Cloud infrastructure | Restrict administrative permissions, segment critical workloads and correlate endpoint activity with cloud audit logs. |
+| Dependency security | Review lockfile and registry changes, restrict package lifecycle scripts and isolate build runners from production credentials. Maintain dependency inventories and verify build provenance. |
 | Software integrity | Prevent unauthorised direct modification of production application files. Enforce approved deployment processes, independent code reviews and verification of deployed artefacts. Limit CI/CD service account permissions. |
 | Transaction security | Independently verify transaction destinations, amounts and contract operations before signing. Require additional approval for changes to wallet control and separate development access from transaction approval. |
 | Third-party security | Identify suppliers with access to transaction-critical systems and assess their access controls, deployment processes and incident reporting capabilities. |
@@ -145,6 +160,9 @@ The proposed detection and mitigation measures are informed by published investi
 
 ## References
 
+- [Mandiant: UNC1069 Cryptocurrency Targeting](https://cloud.google.com/blog/topics/threat-intelligence/unc1069-targets-cryptocurrency-ai-social-engineering)
+- [GTIG: Axios Supply-Chain Compromise](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package)
+- [GTIG: Mitigation Guidance for Supply Chain Compromise](https://cloud.google.com/blog/topics/threat-intelligence/mitigation-guidance-for-supply-chain-compromise)
 - [MITRE ATT&CK: APT38 (G0082)](https://attack.mitre.org/groups/G0082/)
 - [Mandiant: Assessed Cyber Structure and Alignments of North Korea in 2023](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-cyber-structure-alignment-2023)
 - [GTIG: Cybercrime as a Multifaceted National Security Threat](https://cloud.google.com/blog/topics/threat-intelligence/cybercrime-multifaceted-national-security-threat)

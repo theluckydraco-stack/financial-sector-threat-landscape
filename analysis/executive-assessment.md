@@ -115,15 +115,19 @@ Mandiant reported a mean time-to-exploit of negative seven days in its M-Trends 
 
 The lesson is that patching remains essential but does not replace inventory, segmentation, application logging, compensating controls and retrospective hunting.
 
-## Historical banking lessons
+## Banking infrastructure and financial theft
 
-Cobalt Group and Silence remain useful historical comparisons because they show the full movement from employee compromise to financial-process abuse.
+The historical [Cobalt Group](../actor-profiles/cobalt-group.md) and [Silence](../actor-profiles/silence.md) investigations document how compromise of employee workstations can expose ATM, card-processing and payment infrastructure.
 
-Cobalt Group demonstrated remote ATM cash-out, fraudulent transfers and manipulation of banking systems. Silence recorded employee screens and procedures so attackers could imitate legitimate financial operations.
+| Observed activity | Supporting research |
+|---|---|
+| Spear-phishing, credential theft and remote administration | [Cobalt Group](../actor-profiles/cobalt-group.md#mitre-attck-mappings) · [Silence](../actor-profiles/silence.md#mitre-attck-mappings) |
+| ATM dispensing, fraudulent transfers and balance manipulation | [Cobalt financial theft operations](../actor-profiles/cobalt-group.md#financial-theft-operations) |
+| Surveillance of employee activity to learn banking procedures | [Silence banking operations](../actor-profiles/silence.md#banking-operations) |
 
-These cases support a continuing principle:
+These campaigns demonstrate the need to correlate endpoint and privileged-access activity with payment instructions, ATM commands, balance changes and fraud records. They are historical comparisons, not evidence of current actor prevalence.
 
-> Monitoring the workstation is not enough; the SOC must understand the payment, approval and cash-out process the workstation can influence.
+**Related detection:** [Payment-System Reconnaissance and Operator Imitation](../detections/payment-system-operator-imitation.md).
 
 ## Cross-actor judgement
 

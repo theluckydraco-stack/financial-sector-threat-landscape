@@ -6,7 +6,7 @@ Identify a sequence in which an attacker compromises a developer, package mainta
 
 ## Threat basis
 
-The 2024 DMM Bitcoin case, DPRK-aligned cloud intrusions and the 2026 Axios compromise show why developers, package ecosystems and build systems are high-value financial targets.
+The [DMM Bitcoin](../actor-profiles/dprk-financial-theft.md#dmm-bitcoin-2024) and [Bybit](../actor-profiles/dprk-financial-theft.md#bybit-2025) cases document transaction compromise through trusted providers. [MIDNIGHT NEPTUNE's 2026 Axios compromise](../actor-profiles/dprk-financial-theft.md#midnight-neptune-cryptocurrency-targeting-and-software-supply-chain-2026) demonstrates dependency and developer-system exposure; transaction manipulation is a proposed downstream detection scenario, not an observed outcome of Axios.
 
 The attacker may target the person or software that builds the transaction system rather than the bank, exchange or wallet holding the final funds.
 
