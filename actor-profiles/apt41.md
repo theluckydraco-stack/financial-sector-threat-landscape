@@ -10,7 +10,11 @@ Its operations provide insight into how attackers exploit enterprise application
 
 [MITRE ATT&CK](https://attack.mitre.org/groups/G0096/) tracks APT41 under G0096 and associates it with Wicked Panda, Brass Typhoon and BARIUM. Mandiant has also identified partial overlaps with Winnti.
 
+![MITRE ATT&CK: APT41 group profile (G0096)](../assets/images/apt41/01-mitre-apt41.png)
+
 *Source illustration: [MITRE ATT&CK: APT41 group profile (G0096)](https://attack.mitre.org/groups/G0096/).*
+
+*Copyright: The MITRE Corporation. ATT&CK® material is reproduced under the [MITRE ATT&CK Terms of Use](https://attack.mitre.org/resources/terms-of-use/). This work is reproduced and distributed with the permission of The MITRE Corporation.*
 
 In its [2019 investigation](https://cloud.google.com/blog/topics/threat-intelligence/apt41-dual-espionage-and-cyber-crime-operation), Mandiant identified evidence of simultaneous espionage and financially motivated attacks from 2014 onwards, including the use of malware associated with espionage for apparent personal financial gain.
 
@@ -20,11 +24,15 @@ Mandiant assessed that APT41's espionage targeting generally aligned with China'
 
 Figure 1 of Mandiant's 2019 report illustrates the industries targeted between 2012 and 2019, including financial organisations in 2018.
 
+![Mandiant 2019, Figure 1: industries targeted by APT41](../assets/images/apt41/02-mandiant-industries-figure-1.png)
+
 *Source illustration: [Mandiant 2019, Figure 1: industries targeted by APT41](https://cloud.google.com/blog/topics/threat-intelligence/apt41-dual-espionage-and-cyber-crime-operation).*
 
 ### Surveillance and Intelligence Collection
 
 In 2019, Mandiant identified [MESSAGETAP](https://cloud.google.com/blog/topics/threat-intelligence/messagetap-who-is-reading-your-text-messages/) (SMS interception malware) on telecommunications servers. The malware intercepted SMS messages based on selected phone numbers, subscriber identifiers and keywords.
+
+![Mandiant MESSAGETAP, Figure 1: general overview](../assets/images/apt41/04-mandiant-messagetap-figure-1.png)
 
 *Source illustration: [Mandiant MESSAGETAP, Figure 1: general overview](https://cloud.google.com/blog/topics/threat-intelligence/messagetap-who-is-reading-your-text-messages/).*
 
@@ -41,6 +49,8 @@ These operations illustrate the intelligence value of organisations holding larg
 APT41's financially motivated attacks have primarily targeted the video game industry. Mandiant observed virtual currency manipulation, ransomware attempts and the theft of source code and digital certificates.
 
 Figure 2 of Mandiant's 2019 investigation compares the group's operational times against gaming and non-gaming targets. The differences supported its assessment that some operators pursued financial gain outside their regular employment.
+
+![Mandiant 2019, Figure 2: gaming and non-gaming operational times](../assets/images/apt41/03-mandiant-operational-times-figure-2.png)
 
 *Source illustration: [Mandiant 2019, Figure 2: gaming and non-gaming operational times](https://cloud.google.com/blog/topics/threat-intelligence/apt41-dual-espionage-and-cyber-crime-operation).*
 
@@ -72,6 +82,8 @@ The Malaysian defendants, associated with Sea Gamer Mall, allegedly collaborated
 
 Between 20 January and 11 March 2020, FireEye observed APT41 attempting to exploit enterprise infrastructure across more than 75 customer environments in 20 countries. The targeted industries included banking and finance.
 
+![Mandiant 2020, Figure 1: timeline of key events](../assets/images/apt41/05-mandiant-2020-timeline-figure-1.png)
+
 *Source illustration: [Mandiant 2020, Figure 1: timeline of key events](https://cloud.google.com/blog/topics/threat-intelligence/apt41-initiates-global-intrusion-campaign-using-multiple-exploits).*
 
 | Targeted infrastructure | Vulnerability | Observed activity |
@@ -100,6 +112,8 @@ In July 2024, Mandiant and Google's Threat Analysis Group reported an APT41 camp
 
 The attackers had maintained unauthorised access since 2023, enabling data theft over an extended period.
 
+![Mandiant DUST, Figure 1: attack path](../assets/images/apt41/06-mandiant-dust-attack-path-figure-1.png)
+
 *Source illustration: [Mandiant DUST, Figure 1: attack path](https://cloud.google.com/blog/topics/threat-intelligence/apt41-arisen-from-dust).*
 
 #### Persistence and Command and Control
@@ -109,6 +123,8 @@ Mandiant identified ANTSWORD and BLUEBEAM web shells on an Apache Tomcat server.
 DUSTPAN had previously been observed during [APT41's targeting of US state governments](https://cloud.google.com/blog/topics/threat-intelligence/apt41-us-state-governments) between 2021 and 2022.
 
 The attackers subsequently deployed DUSTTRAP (a multi-stage malware dropper), which supported in-memory execution and command and control through attacker-controlled infrastructure and compromised Google Workspace accounts.
+
+![Mandiant DUST, Figure 3: DUSTTRAP execution flow](../assets/images/apt41/07-mandiant-dusttrap-figure-3.png)
 
 *Source illustration: [Mandiant DUST, Figure 3: DUSTTRAP execution flow](https://cloud.google.com/blog/topics/threat-intelligence/apt41-arisen-from-dust).*
 
@@ -131,11 +147,15 @@ In October 2024, Google Threat Intelligence Group (GTIG) discovered a compromise
 
 The attackers used spear-phishing emails to distribute malicious archives containing Windows shortcut files disguised as PDF documents. The malware employed process hollowing and in-memory execution.
 
+![GTIG TOUGHPROGRESS, Figure 1: campaign overview](../assets/images/apt41/10-gtig-toughprogress-figure-1.png)
+
 *Source illustration: [GTIG TOUGHPROGRESS, Figure 1: campaign overview](https://cloud.google.com/blog/topics/threat-intelligence/apt41-innovative-tactics).*
 
 #### Cloud-Based Command and Control
 
 TOUGHPROGRESS used Google Calendar for command and control (C2), storing encrypted commands and execution results within calendar events, as illustrated in Figure 6.
+
+![GTIG TOUGHPROGRESS, Figure 6: Calendar event](../assets/images/apt41/11-gtig-toughprogress-figure-6.png)
 
 *Source illustration: [GTIG TOUGHPROGRESS, Figure 6: Calendar event](https://cloud.google.com/blog/topics/threat-intelligence/apt41-innovative-tactics).*
 
@@ -151,9 +171,13 @@ Mandiant documented APT41 modifying legitimate software within compromised gamin
 
 During the DUST investigation, Mandiant also identified malware signed using presumably stolen code-signing certificates, including those associated with South Korean gaming companies.
 
+![Mandiant DUST, Figure 6: CCR INC certificate](../assets/images/apt41/08-mandiant-dust-certificate-figure-6.png)
+
 *Source illustration: [Mandiant DUST, Figure 6: CCR INC certificate](https://cloud.google.com/blog/topics/threat-intelligence/apt41-arisen-from-dust).*
 
 The certificate belonging to Gala Lab Corp. (Figure 8) had previously been observed in UNC3914 activity in 2020. Mandiant identified no direct relationship between UNC3914 and APT41.
+
+![Mandiant DUST, Figure 8: Gala Lab Corp. certificate](../assets/images/apt41/09-mandiant-dust-certificate-figure-8.png)
 
 *Source illustration: [Mandiant DUST, Figure 8: Gala Lab Corp. certificate](https://cloud.google.com/blog/topics/threat-intelligence/apt41-arisen-from-dust).*
 
