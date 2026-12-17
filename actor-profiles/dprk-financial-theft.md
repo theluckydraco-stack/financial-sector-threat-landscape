@@ -32,13 +32,11 @@ The consequences extend beyond the affected institution to sanctions enforcement
 
 ### DMM Bitcoin: 2024
 
-The attackers targeted an employee of Ginco, a wallet-software provider, through a fake recruitment opportunity. A malicious pre-employment coding test led to the employee's compromise. The authorities reported that the attackers used stolen session information to access company communications and likely manipulate a legitimate transaction request. The resulting loss was approximately $308 million (4,502.9 BTC).
+The attackers targeted an employee of Ginco, a wallet-software provider, through a fake recruitment opportunity. Posing as a recruiter on LinkedIn, the attackers sent a malicious Python coding test hosted on GitHub, leading to the employee's compromise. The authorities reported that the attackers used session-cookie information to impersonate the employee, access Ginco's unencrypted communications system and likely manipulate a legitimate transaction request. The resulting loss was approximately $308 million (4,502.9 BTC).
 
 [![Joint FBI, DC3 and Japan NPA announcement concerning DMM Bitcoin](../assets/images/dprk/fbi-dmm-bitcoin-2024.png)](https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom)
 
 *Source: [FBI, DC3 and Japan's National Police Agency, 23 December 2024](https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom). The agencies attribute the incident to TraderTraitor.*
-
-[Full DMM Bitcoin case study](../campaign-analysis/dmm-bitcoin-2024.md)
 
 ### Bybit: 2025
 
@@ -105,7 +103,7 @@ The campaigns examined suggest that monitoring individual systems in isolation m
 
 | Hunting opportunity | Activity to investigate |
 |---|---|
-| Developer compromise | Unexpected interpreter or container activity following external recruitment or collaboration requests, particularly when followed by credential access. |
+| Developer compromise | Unexpected interpreter or container activity following external recruitment or collaboration requests, particularly when followed by credential access. Correlate developer endpoint activity with repository access and communications-platform audit logs. |
 | Session abuse | Authenticated sessions used from unexpected devices or locations, including session reuse without a corresponding authentication event. |
 | Cloud account compromise | Unexpected resource enumeration, MFA or permission changes, unusual cloud CLI use and access to transaction-critical systems. |
 | Software integrity | Changes to transaction-related code outside approved deployment processes. Correlate storage audit events with deployment records. |
@@ -120,7 +118,7 @@ The campaigns examined reveal weaknesses in how organisations manage trusted ide
 
 | Area | Recommended measures |
 |---|---|
-| Identity and session security | Require existing MFA verification when registering new authentication devices. Limit session lifetimes, support rapid revocation and restrict access from unmanaged devices. Prevent unilateral weakening of MFA policy by privileged users. |
+| Identity and session security | Require existing MFA verification when registering new authentication devices. Limit session lifetimes, revoke active sessions after suspected compromise and restrict access from unmanaged devices. Prevent unilateral weakening of MFA policy by privileged users. |
 | Developer security | Isolate untrusted code execution from environments containing production credentials. Replace long-lived cloud credentials with short-lived alternatives and store secrets in managed systems. |
 | Cloud infrastructure | Restrict administrative permissions, segment critical workloads and correlate endpoint activity with cloud audit logs. |
 | Software integrity | Prevent unauthorised direct modification of production application files. Enforce approved deployment processes, independent code reviews and verification of deployed artefacts. Limit CI/CD service account permissions. |

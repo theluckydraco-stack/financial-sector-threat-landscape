@@ -36,7 +36,7 @@ In financial institutions, where a single identity may provide access to multipl
 
 *Source: [Mandiant: UNC3944 Targets SaaS Applications](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-targets-saas-applications), 13 June 2024, Figure 1: UNC3944 attack lifecycle.*
 
-[Detailed attack analysis](../campaign-analysis/unc3944-helpdesk-to-saas.md)
+After initial access, Mandiant observed UNC3944 searching internal SharePoint documentation for VPN, virtual desktop and remote-access procedures.
 
 ## Cloud and SaaS Compromise
 
@@ -62,7 +62,7 @@ These transfers can occur outside the organisation's network, creating a need fo
 
 Mandiant observed UNC3944 exploiting administrative access to VMware vSphere and Azure to create virtual machines from which further malicious activity was conducted.
 
-Operating from within the compromised environment reduced the effectiveness of IP reputation-based detection, as subsequent cloud activity originated from organisational infrastructure.
+Operating from within the compromised environment reduced the effectiveness of IP reputation-based detection, as subsequent cloud activity originated from organisational infrastructure. Mandiant also observed attackers resetting local administrator passwords through the virtualisation management layer.
 
 Earlier investigations also documented the deployment of ALPHV ransomware against ESXi hypervisors, resulting in disruption and the destruction of forensic evidence. Mandiant subsequently reported renewed hypervisor-level ransomware activity in its July 2025 research.
 
@@ -113,7 +113,7 @@ The following measures address weaknesses in identity recovery, application acce
 
 | Area | Recommended measures |
 |---|---|
-| Identity recovery | Verify sensitive reset requests through independent callbacks to registered numbers or in-person verification. Avoid relying on personal information as proof of identity. |
+| Identity recovery | Verify sensitive reset requests through independent callbacks to registered numbers or in-person verification. Require additional approval for privileged account recovery. Avoid relying on personal information as proof of identity. |
 | Authentication | Require FIDO2 security keys for privileged accounts. Limit MFA registration to approved devices and locations. |
 | Privileged access | Use time-limited administrative privileges and dedicated accounts for critical management systems. |
 | SaaS applications | Restrict application assignments and OAuth permissions. Require approval for external data integrations and transfers to new storage destinations. |

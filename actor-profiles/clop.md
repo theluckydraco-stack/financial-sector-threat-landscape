@@ -51,8 +51,6 @@ On 6 June 2023, CL0P claimed responsibility through its data leak site (Mandiant
 
 The campaign demonstrates how vulnerabilities in shared enterprise applications can expose sensitive information belonging to multiple organisations, including those whose own infrastructure was not directly compromised.
 
-[Full MOVEit campaign analysis](../campaign-analysis/moveit-2023.md)
-
 ## Cleo Managed File Transfer Campaign: 2024
 
 In late 2024, a suspected FIN11 activity cluster (UNC5936) exploited a zero-day vulnerability (CVE-2024-55956) affecting multiple Cleo managed file transfer products for data theft and extortion.
@@ -71,7 +69,7 @@ These technical overlaps reinforce the relevance of examining both campaigns as 
 
 ## Oracle E-Business Suite Campaign: 2025
 
-The targeting of Oracle E-Business Suite (EBS) extended this exploitation model beyond file transfer software to enterprise applications supporting finance, procurement and other business operations.
+The targeting of Oracle E-Business Suite (EBS) extended this exploitation model beyond file transfer software to enterprise applications supporting finance, procurement, payroll and other business operations.
 
 Mandiant identified suspected exploitation activity dating back to July 2025, with evidence of likely zero-day exploitation from 9 August. On 4 October, Oracle released an emergency patch addressing CVE-2025-61882, a critical vulnerability with a CVSS score of 9.8 that allowed remote code execution without authentication.
 
@@ -91,8 +89,6 @@ Mandiant’s Figure 3 shows SAGEGIFT loading SAGELEAF, which installs the malici
 
 The interval between initial compromise and extortion demonstrates the importance of investigating historical application activity alongside emergency patching.
 
-[Full Oracle EBS campaign analysis](../campaign-analysis/oracle-ebs-2025.md)
-
 ## Third-Party Exposure and Concentration Risk
 
 The MOVEit campaign demonstrates how financial institutions can suffer data breaches through service providers without their own infrastructure being directly compromised.
@@ -107,7 +103,7 @@ Following the campaign, the UK's Financial Conduct Authority (FCA) advised firms
 
 These incidents highlight concentration risk: where multiple organisations depend on the same software or service provider, a single vulnerability can expose sensitive information across those organisations.
 
-Understanding this exposure requires visibility into the applications suppliers use, the information they process and their ability to identify and report security incidents.
+Understanding this exposure requires visibility into the applications suppliers use, the information they process, including retention periods, and their ability to identify and report security incidents.
 
 **References:** [Union Labor Life Insurance: PBI/MOVEit Breach](https://www.ullico.com/resource-for-pbi-moveit-transfer-breach/) · [FCA: MOVEit Vulnerability](https://www.fca.org.uk/news/statements/moveit-vulnerability)
 

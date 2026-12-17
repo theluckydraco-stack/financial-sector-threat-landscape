@@ -37,11 +37,11 @@ The following incidents illustrate how different attack methods can expose finan
 
 | Campaign or incident | Year | Research focus |
 |---|---|---|
-| [MOVEit](campaign-analysis/moveit-2023.md) | 2023 | Mass data theft through shared enterprise software. |
-| [DMM Bitcoin](campaign-analysis/dmm-bitcoin-2024.md) | 2024 | Compromise of a trusted wallet-software provider. |
+| [MOVEit](actor-profiles/clop.md#moveit-transfer-campaign-2023) | 2023 | Mass data theft through shared enterprise software. |
+| [DMM Bitcoin](actor-profiles/dprk-financial-theft.md#dmm-bitcoin-2024) | 2024 | Compromise of a trusted wallet-software provider. |
 | [Bybit](campaign-analysis/bybit-2025.md) | 2025 | Manipulation of transaction authorisation. |
 | [Coinbase](campaign-analysis/coinbase-2025-support-insider-extortion.md) | 2025 | Abuse of customer-support access to facilitate fraud. |
-| [Oracle E-Business Suite](campaign-analysis/oracle-ebs-2025.md) | 2025 | Exploitation of enterprise applications for data theft and extortion. |
+| [Oracle E-Business Suite](actor-profiles/clop.md#oracle-e-business-suite-campaign-2025) | 2025 | Exploitation of enterprise applications for data theft and extortion. |
 | [UNC1069 and Axios](campaign-analysis/unc1069-crypto-social-engineering-and-axios-2026.md) | 2026 | Developer targeting and open-source supply-chain compromise. |
 | [Kali365](campaign-analysis/kali365-microsoft-365-token-phishing-2026.md) | 2026 | Theft of Microsoft 365 access tokens without stealing passwords. |
 

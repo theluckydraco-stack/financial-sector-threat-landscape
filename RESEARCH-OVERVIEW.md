@@ -175,13 +175,13 @@ The detailed method is documented in the [Analytic Framework](methodology/analyt
 
 ### Campaign and incident analysis
 
-- [DMM Bitcoin 2024 attack path](campaign-analysis/dmm-bitcoin-2024.md)
+- [DMM Bitcoin 2024 attack path](actor-profiles/dprk-financial-theft.md#dmm-bitcoin-2024)
 - [Bybit 2025 theft and laundering context](campaign-analysis/bybit-2025.md)
 - [UNC1069 cryptocurrency social engineering and Axios supply-chain compromise — 2026](campaign-analysis/unc1069-crypto-social-engineering-and-axios-2026.md)
 - [Kali365 Microsoft 365 token phishing — 2026](campaign-analysis/kali365-microsoft-365-token-phishing-2026.md)
-- [UNC3944 help-desk-to-SaaS attack path](campaign-analysis/unc3944-helpdesk-to-saas.md)
-- [MOVEit 2023 mass data-theft campaign](campaign-analysis/moveit-2023.md)
-- [Oracle E-Business Suite 2025 extortion campaign](campaign-analysis/oracle-ebs-2025.md)
+- [UNC3944 help-desk-to-SaaS attack path](actor-profiles/scattered-spider.md#identity-recovery-and-help-desk-compromise)
+- [MOVEit 2023 mass data-theft campaign](actor-profiles/clop.md#moveit-transfer-campaign-2023)
+- [Oracle E-Business Suite 2025 extortion campaign](actor-profiles/clop.md#oracle-e-business-suite-campaign-2025)
 - [Coinbase 2025 support-insider and customer-social-engineering case](campaign-analysis/coinbase-2025-support-insider-extortion.md)
 
 ### Detection engineering
