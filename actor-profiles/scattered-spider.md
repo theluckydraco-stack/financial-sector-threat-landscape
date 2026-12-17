@@ -103,7 +103,6 @@ The use of valid accounts and legitimate administrative tools makes UNC3944 acti
 
 These activities should be assessed together with the user's role, historical behaviour and authorised changes to reduce false positives.
 
-The findings inform the [identity reset and SaaS exfiltration detection specification](../detections/identity-reset-to-saas-exfiltration.md).
 
 Supporting resources: [Okta System Log documentation](https://developer.okta.com/docs/reference/system-log-query/) · [Mandiant: UNC3944 hardening recommendations](https://cloud.google.com/blog/topics/threat-intelligence/unc3944-proactive-hardening-recommendations)
 

@@ -245,9 +245,8 @@ APT41's use of legitimate applications and cloud services makes correlating endp
 
 Published indicators and detection rules are available in the [DUST investigation](https://cloud.google.com/blog/topics/threat-intelligence/apt41-arisen-from-dust) and [TOUGHPROGRESS investigation](https://cloud.google.com/blog/topics/threat-intelligence/apt41-innovative-tactics).
 
-**Related detection specifications:** [Public Application Exploitation](../detections/public-app-exploitation-to-web-shell.md) · [Bulk Data Collection and Cloud Exfiltration](../detections/bulk-data-to-cloud-exfiltration.md).
 
-**Supporting resources:** [Financial SOC Telemetry Catalogue](../analysis/financial-soc-telemetry-catalogue.md) · [MITRE DET0035](https://attack.mitre.org/detectionstrategies/DET0035/).
+**Supporting resource:** [MITRE DET0035](https://attack.mitre.org/detectionstrategies/DET0035/).
 
 ## Defensive Measures
 

@@ -14,7 +14,7 @@ Mandiant associates historical APT38 operations with North Korea's Reconnaissanc
 
 *Source: Mandiant, [Assessed Cyber Structure and Alignments of North Korea in 2023](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-cyber-structure-alignment-2023), Figure 2. This is an assessment as of 2023, not a verified current organisational chart.*
 
-Google Threat Intelligence Group (GTIG) subsequently assessed, on limited evidence, that TraderTraitor (UNC4899) and CryptoCore (UNC1069) may be successors to APT38. The research retains the names used in the original reports; shared methods or aliases alone do not establish common personnel or command structures. See the [2020 assessment](https://cloud.google.com/blog/topics/threat-intelligence/mapping-dprk-groups-to-government) for historical context and the [actor alias register](../data/actor-alias-register.csv) for later naming changes, including MIDNIGHT NEPTUNE (UNC1069/MASAN).
+Google Threat Intelligence Group (GTIG) subsequently assessed, on limited evidence, that TraderTraitor (UNC4899) and CryptoCore (UNC1069) may be successors to APT38. The research retains the names used in the original reports; shared methods or aliases alone do not establish common personnel or command structures. See the [2020 assessment](https://cloud.google.com/blog/topics/threat-intelligence/mapping-dprk-groups-to-government) for historical context and the [GTIG naming update](https://cloud.google.com/blog/topics/threat-intelligence/updated-cyber-threat-actor-naming-system) for later naming changes, including MIDNIGHT NEPTUNE (UNC1069/MASAN).
 
 Sources: [Mandiant's 2023 assessment](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-cyber-structure-alignment-2023) · [GTIG: Cybercrime as a national security threat](https://cloud.google.com/blog/topics/threat-intelligence/cybercrime-multifaceted-national-security-threat) · [GTIG naming update](https://cloud.google.com/blog/topics/threat-intelligence/updated-cyber-threat-actor-naming-system)
 
@@ -46,7 +46,7 @@ The compromise of a Safe{Wallet} developer gave attackers access to software inf
 
 *Figure: Bybit 2025 attack flow and proposed detection and prevention opportunities. Developed for this research from [Sygnia's investigation](https://www.sygnia.co/blog/sygnia-investigation-bybit-hack/). Dashed connections indicate proposed defensive measures, not controls independently validated by this research.*
 
-[Editable draw.io diagram](../assets/images/dprk/bybit-2025-attack-flow.drawio) · [Sygnia: investigation timeline, Figure 5](https://www.sygnia.co/blog/sygnia-investigation-bybit-hack/) · [Full Bybit case study](../campaign-analysis/bybit-2025.md)
+[Editable draw.io diagram](../assets/images/dprk/bybit-2025-attack-flow.drawio) · [Sygnia: investigation timeline, Figure 5](https://www.sygnia.co/blog/sygnia-investigation-bybit-hack/)
 
 The FBI's [26 February 2025 announcement](https://www.ic3.gov/PSA/2025/PSA250226) attributes the incident to TraderTraitor and describes the subsequent movement of stolen assets across blockchain addresses. It does not itself establish the complete initial access path. The technical account above draws on the separate forensic investigation.
 
@@ -80,7 +80,7 @@ Axios had over 100 million weekly downloads; the number of downloads is not the 
 
 The DMM Bitcoin and Bybit incidents illustrate the risks posed by third-party providers with access to financial processes. The cloud cases similarly show how compromised developer environments can expose transaction-critical resources. Monitoring endpoints alone would not provide sufficient visibility across these relationships.
 
-The Axios compromise extends this exposure to software dependencies and build environments. [Supply-chain detection and investigation requirements](../detections/developer-to-transaction-compromise.md) cover these additional data sources.
+The Axios compromise extends this exposure to software dependencies and build environments.
 
 ## Fraudulent IT Employment
 
@@ -124,7 +124,7 @@ The campaigns examined suggest that monitoring individual systems in isolation m
 | Financial transactions | Unusual transfers following suspicious identity or application activity; preserve transaction and wallet evidence for fraud and compliance teams. |
 | Insider threats | Inconsistencies in employee identities, access patterns, remote-device activity and source-code access. |
 
-These hunting opportunities inform the [developer compromise and transaction manipulation detection specification](../detections/developer-to-transaction-compromise.md), which is yet to undergo laboratory validation.
+These hunting opportunities have not undergone laboratory validation.
 
 ## Defensive Measures
 
@@ -154,7 +154,7 @@ Sources: [Google Cloud: Threat Horizons H2 2025](https://cloud.google.com/securi
 
 Different intelligence organisations track North Korean cyber activity using definitions that may only partially overlap. The possible successor relationship with APT38 is an assessment based on limited indicators. Public reporting is incomplete and may not establish every step in an incident, the exact composition of actor groups or the final allocation of stolen assets.
 
-The research identifies DPRK-linked activity as a priority for digital finance, based on documented thefts and the relevance of the targeted infrastructure. This is a research prioritisation, not a measurement of global actor prevalence. See the [relevance-scoring method](../methodology/relevance-scoring.md).
+The research identifies DPRK-linked activity as a priority for digital finance, based on documented thefts and the relevance of the targeted infrastructure. This is a research prioritisation, not a measurement of global actor prevalence.
 
 The proposed detection and mitigation measures are informed by published investigations but have not been independently validated within this research.
 

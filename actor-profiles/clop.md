@@ -217,7 +217,6 @@ Although the campaigns share exploitation methods, malware characteristics and e
 
 The detection opportunities are derived from reported attack behaviours. Their applicability depends on the telemetry available within each organisation, particularly where exploitation occurs within application runtimes or supplier-managed infrastructure.
 
-Related detection specifications: [Public Application Exploitation](../detections/public-app-exploitation-to-web-shell.md) and [Bulk Data Collection and Exfiltration](../detections/bulk-data-to-cloud-exfiltration.md).
 
 ## References
 

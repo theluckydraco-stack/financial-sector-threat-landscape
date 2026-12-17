@@ -141,7 +141,6 @@ T1071.004 is an analytical mapping based on Group-IB's DNS tunnelling findings. 
 
 Where financial theft is suspected, extend investigations to earlier endpoint and authentication activity to identify evidence of prolonged access and reconnaissance.
 
-**Related detection specification:** [Payment System Operator Imitation](../detections/payment-system-operator-imitation.md).
 
 **Related research:** [Cobalt Group](./cobalt-group.md).
 

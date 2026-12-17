@@ -128,7 +128,6 @@ T1003 is an analyst mapping based on Group-IB's credential-theft findings. Compr
 
 Correlating cybersecurity alerts with payment and fraud-monitoring records could help identify unauthorised activity before or during financial theft.
 
-**Related detection specification:** [Payment System Operator Imitation](../detections/payment-system-operator-imitation.md).
 
 **Sources:** [Group-IB: Secrets of Cobalt](https://www.group-ib.com/blog/cobalt/) · [Europol: Carbanak and Cobalt Investigation](https://www.europol.europa.eu/media-press/newsroom/news/mastermind-behind-eur-1-billion-cyber-bank-robbery-arrested-in-spain).
 
