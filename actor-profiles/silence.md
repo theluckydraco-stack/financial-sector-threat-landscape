@@ -12,7 +12,11 @@ A notable feature of Silence's operations is the surveillance of bank employees 
 
 [MITRE ATT&CK](https://attack.mitre.org/groups/G0091/) tracks Silence under G0091 and associates it with Whisper Spider.
 
+![MITRE ATT&CK: Silence (G0091)](../assets/images/silence/01-mitre-silence.png)
+
 *Source illustration: [MITRE ATT&CK: Silence (G0091)](https://attack.mitre.org/groups/G0091/).*
+
+*© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. [MITRE ATT&CK® Terms of Use and licence](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/).*
 
 Group-IB assessed the group to be Russian-speaking based on malware commands, hosting providers and infrastructure selection. Its 2018 investigation also suggested that members may have previously worked in cybersecurity, citing their reverse-engineering capabilities and access to non-public malware samples.
 
@@ -21,6 +25,8 @@ Group-IB assessed the group to be Russian-speaking based on malware commands, ho
 In 2019, Group-IB identified similarities between Silence.Downloader (TrueBot, a malware loader) and FlawedAmmyy.Downloader, a loader associated with TA505. Researchers assessed that the tools likely shared a developer.
 
 In a subsequent investigation, Group-IB assessed that TA505 likely provided Silence with access to a compromised European bank in late 2019. These findings support an operational relationship but do not establish that Silence and TA505 are the same group, or that Silence collaborated directly with CL0P. See [CL0P research](./clop.md#actor-attribution) for the separate attribution discussion.
+
+![Group-IB: Silence and TA505 relationship](../assets/images/silence/02-group-ib-ta505-relationship.png)
 
 *Source illustration: [Group-IB: Silence and TA505 relationship](https://www.group-ib.com/media-center/press-releases/silence_ta505_attacks_in_europe/).*
 
@@ -51,6 +57,8 @@ This approach shares similarities with the operations examined in the [Cobalt Gr
 **Sources:** [Group-IB: Moving into the Darkside](https://www.group-ib.com/blog/silence/) · [Kaspersky: Silence – A New Financial APT Campaign](https://www.kaspersky.com/blog/silence-financial-apt/19993/).
 
 ## Campaign Analysis
+
+![Group-IB: Tools and attacks, 2016–2019](../assets/images/silence/03-group-ib-timeline-2016-2019.png)
 
 *Source illustration: [Group-IB: Tools and attacks, 2016–2019](https://go.group-ib.com/hubfs/report/group-ib-silence-2-0-going-global-threat-research-2019-en.pdf).*
 
@@ -88,6 +96,8 @@ Following the late-2019 European banking intrusion, Group-IB identified attacks 
 Malware analysis identified updated versions of Silence.MainModule (the group's primary backdoor) and Silence.ProxyBot (a network traffic proxy). Investigators also identified a component compressed using a packer developed by TA505.
 
 Group-IB attributed the January 2020 campaign to Silence with moderate confidence. The attackers' specific objectives and extent of damage remained unconfirmed.
+
+![Group-IB: Western European malware analysis](../assets/images/silence/04-group-ib-western-europe-malware.png)
 
 *Source illustration: [Group-IB: Western European malware analysis](https://www.group-ib.com/media-center/press-releases/silence_ta505_attacks_in_europe/).*
 
