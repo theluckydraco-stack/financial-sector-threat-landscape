@@ -8,7 +8,11 @@ Its operations targeted ATMs, card-processing systems, payment gateways and SWIF
 
 [MITRE ATT&CK](https://attack.mitre.org/groups/G0080/) tracks Cobalt Group under G0080 and associates it with GOLD KINGSWOOD, Cobalt Gang and Cobalt Spider.
 
+![MITRE ATT&CK: Cobalt Group (G0080)](../assets/images/cobalt/01-mitre-cobalt.png)
+
 *Source illustration: [MITRE ATT&CK: Cobalt Group (G0080)](https://attack.mitre.org/groups/G0080/).*
+
+*© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. [MITRE ATT&CK® Terms of Use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/).*
 
 ### Relationship with Carbanak
 
@@ -34,6 +38,8 @@ From 2017, Cobalt increasingly targeted third parties, including system integrat
 
 In March 2018, Europol reported cumulative losses exceeding €1 billion from the wider criminal operation behind the Carbanak and Cobalt attacks, which targeted over 100 financial institutions in more than 40 countries.
 
+![Europol arrest announcement](../assets/images/cobalt/02-europol-announcement.png)
+
 *Source illustration: [Europol arrest announcement](https://www.europol.europa.eu/media-press/newsroom/news/mastermind-behind-eur-1-billion-cyber-bank-robbery-arrested-in-spain).*
 
 | Method | Observed activity |
@@ -44,7 +50,9 @@ In March 2018, Europol reported cumulative losses exceeding €1 billion from th
 
 These operations combined network intrusion with knowledge of banking processes and money-laundering networks. Europol reported that losses in individual Cobalt-enabled thefts could reach €10 million.
 
-*Source illustration: [Europol: Carbanak/Cobalt, a global threat to financial institutions](https://www.europol.europa.eu/media-press/newsroom/news/mastermind-behind-eur-1-billion-cyber-bank-robbery-arrested-in-spain).*
+![Europol: Carbanak/Cobalt, a global threat to financial institutions](../assets/images/cobalt/03-europol-cobalt-infographic.png)
+
+*Source illustration: [Europol: Carbanak/Cobalt, a global threat to financial institutions](https://www.europol.europa.eu/publications-events/publications/carbanak/cobalt-infographic).*
 
 ## Campaign Analysis
 
@@ -53,6 +61,8 @@ These operations combined network intrusion with knowledge of banking processes 
 In June 2016, Group-IB investigated an attempted ATM theft at a Russian bank involving a compromised domain administrator account and access to an ATM management server. The bank's security team contained the intrusion.
 
 In July 2016, an attack on First Bank in Taiwan resulted in losses exceeding $2 million through ATM jackpotting. Group-IB also reported a successful theft involving card processing at a bank in Kazakhstan in November 2016.
+
+![Group-IB: Secrets of Cobalt, Figure 1: stages of attack](../assets/images/cobalt/04-group-ib-stages-of-attack.png)
 
 *Source illustration: [Group-IB: Secrets of Cobalt, Figure 1: stages of attack](https://www.group-ib.com/blog/cobalt/).*
 
@@ -73,6 +83,8 @@ The abuse of third-party trust presents similarities with the attacks examined i
 In August 2018, NETSCOUT identified phishing campaigns targeting banks in Russia and Romania through impersonation of financial institutions and suppliers.
 
 NETSCOUT linked two malware families to previous Cobalt activity: a JavaScript backdoor (used to deliver additional payloads) and CobInt, also known as COOLPANTS (a reconnaissance backdoor). Similarities in malware functionality and C2 communications supported the attribution.
+
+![NETSCOUT: Double the Infection, Double the Fun, Figure 1: CobInt/COOLPANTS](../assets/images/cobalt/05-netscout-cobint-figure-1.png)
 
 *Source illustration: [NETSCOUT: Double the Infection, Double the Fun, Figure 1: CobInt/COOLPANTS](https://www.netscout.com/blog/asert/double-infection-double-fun).*
 
